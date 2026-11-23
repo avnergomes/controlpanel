@@ -407,7 +407,11 @@ function saveTracking_(site, data) {
     sheet = ss.insertSheet(site.trackingSheet);
     setupTrackingHeaders_(sheet);
   }
-  sheet.appendRow(TRACKING_COLUMNS.map(function (col) { return sanitize_(data[col]); }));
+  // Hora do servidor: o relógio do visitante pode estar errado (já gerou acessos "do futuro").
+  var serverTs = new Date().toISOString();
+  sheet.appendRow(TRACKING_COLUMNS.map(function (col) {
+    return sanitize_(col === 'timestamp' ? serverTs : data[col]);
+  }));
 }
 
 function setupTrackingHeaders_(sheet) {
