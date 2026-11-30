@@ -34,7 +34,7 @@ describe("sites registry", () => {
   });
 
   it("cross-references repos case-insensitively", () => {
-    expect(siteByRepo("AvnerGomes/VBP-Parana").key).toBe("vbp-parana");
+    expect(siteByRepo("DataGeoParana/VBP-Parana").key).toBe("vbp-parana");
     expect(siteByRepo("x/y")).toBeNull();
     expect(OWN_HOSTS).toContain("datageoparana.github.io");
   });
@@ -58,7 +58,7 @@ describe("github helpers", () => {
 
   it("untrackedPages lists Pages repos not in the registry, newest push first", () => {
     const repos = [
-      repo("avnergomes", "vbp-parana"),
+      repo("datageoparana", "vbp-parana"),
       repo("avnergomes", "clt-brasil", { pushedAt: "2026-08-01T00:00:00Z" }),
       repo("avnergomes", "serra", { pushedAt: "2026-08-20T00:00:00Z" }),
       repo("avnergomes", "nopages", { hasPages: false }),
@@ -75,7 +75,7 @@ describe("github helpers", () => {
   });
 
   it("summarize counts monitored, untracked and stale repos", () => {
-    const s = summarize([repo("avnergomes", "vbp-parana", { openIssues: 3, stars: 1 }), repo("avnergomes", "old", { pushedAt: "2026-01-01T00:00:00Z" })], NOW);
+    const s = summarize([repo("datageoparana", "vbp-parana", { openIssues: 3, stars: 1 }), repo("avnergomes", "old", { pushedAt: "2026-01-01T00:00:00Z" })], NOW);
     expect(s).toMatchObject({ total: 2, withPages: 2, monitored: 1, untracked: 1, stale: 1, openIssues: 3, stars: 1, pushedLast7d: 1 });
   });
 });
