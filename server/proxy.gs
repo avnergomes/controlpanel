@@ -38,16 +38,16 @@ var CHUNK_SIZE = 90000;                // CacheService max is 100 KB per key
 var SITES = [
   { key: 'datageoparana',        urlKey: 'datageoparana.github.io',              name: 'Datageo Parana',       sheetId: '1UIhobwGjfmAoPY6COppYsp_sNcfCSjANH6RiPZcJTMY', gids: [701835007],           trackingSheet: 'Tracking LGPD', kind: 'precos' },
   { key: 'portfolio',            urlKey: 'avnergomes.github.io/portfolio',       name: 'Portfolio',            sheetId: '17wXvFfRcrl6bbzFMwX7TF7o99t7XBa3khQBC1Hroq5M', gids: [1617126613],          trackingSheet: 'Tracking LGPD', kind: 'portfolio' },
-  { key: 'vbp-parana',           urlKey: 'avnergomes.github.io/vbp-parana',      name: 'VBP Parana',           sheetId: '1SwbupTGRM0DXleSSg1lO_HllDZbTF6x39ryPJRh5UX4', gids: [13565778, 1184050764], trackingSheet: 'Tracking LGPD', kind: 'vbp' },
-  { key: 'precos-florestais',    urlKey: 'avnergomes.github.io/precos-florestais', name: 'Precos Florestais',  sheetId: '1Pz57YYeQxhSgHc10kzSM71akB2VzlhzK_pXxwVnvcGA', gids: [997539922],           trackingSheet: 'Tracking LGPD', kind: 'precos' },
-  { key: 'precos-terras',        urlKey: 'avnergomes.github.io/precos-de-terras', name: 'Precos de Terras',    sheetId: '1yejFvAzuRfWQkdP78I-1yWGJ7aygnTEzPpvI4kw20UQ', gids: [1804289745],          trackingSheet: 'Tracking LGPD', kind: 'precos' },
-  { key: 'precos-diarios',       urlKey: 'avnergomes.github.io/precos-diarios',  name: 'Precos Diarios',       sheetId: '1bwiH0HTIngFw2ZfAXLQI-YlpajJvVTuFsfugHLYOUhE', gids: [1237498394],          trackingSheet: 'Tracking LGPD', kind: 'precos' },
-  { key: 'comexstat-parana',     urlKey: 'avnergomes.github.io/comexstat-parana', name: 'ComexStat Parana',    sheetId: '1b2fAHbUvM1waszTOsR81KqVYuZhhnGUTpfXusHLC8L8', gids: [0],                   trackingSheet: 'Tracking LGPD', kind: 'comex' },
-  { key: 'emprego-agro-parana',  urlKey: 'avnergomes.github.io/emprego-agro-parana', name: 'Emprego Agro Parana', sheetId: '1_l73NZ9S3s1m3uhs94gWqrgpbVgdYE-C3SjVFYz4rdo', gids: [0],               trackingSheet: 'Tracking LGPD', kind: 'emprego' },
+  { key: 'vbp-parana',           urlKey: 'datageoparana.github.io/vbp-parana', legacyUrlKey: 'avnergomes.github.io/vbp-parana',      name: 'VBP Parana',           sheetId: '1SwbupTGRM0DXleSSg1lO_HllDZbTF6x39ryPJRh5UX4', gids: [13565778, 1184050764], trackingSheet: 'Tracking LGPD', kind: 'vbp' },
+  { key: 'precos-florestais',    urlKey: 'datageoparana.github.io/precos-florestais', legacyUrlKey: 'avnergomes.github.io/precos-florestais', name: 'Precos Florestais',  sheetId: '1Pz57YYeQxhSgHc10kzSM71akB2VzlhzK_pXxwVnvcGA', gids: [997539922],           trackingSheet: 'Tracking LGPD', kind: 'precos' },
+  { key: 'precos-terras',        urlKey: 'datageoparana.github.io/precos-de-terras', legacyUrlKey: 'avnergomes.github.io/precos-de-terras', name: 'Precos de Terras',    sheetId: '1yejFvAzuRfWQkdP78I-1yWGJ7aygnTEzPpvI4kw20UQ', gids: [1804289745],          trackingSheet: 'Tracking LGPD', kind: 'precos' },
+  { key: 'precos-diarios',       urlKey: 'datageoparana.github.io/precos-diarios', legacyUrlKey: 'avnergomes.github.io/precos-diarios',  name: 'Precos Diarios',       sheetId: '1bwiH0HTIngFw2ZfAXLQI-YlpajJvVTuFsfugHLYOUhE', gids: [1237498394],          trackingSheet: 'Tracking LGPD', kind: 'precos' },
+  { key: 'comexstat-parana',     urlKey: 'datageoparana.github.io/comexstat-parana', legacyUrlKey: 'avnergomes.github.io/comexstat-parana', name: 'ComexStat Parana',    sheetId: '1b2fAHbUvM1waszTOsR81KqVYuZhhnGUTpfXusHLC8L8', gids: [0],                   trackingSheet: 'Tracking LGPD', kind: 'comex' },
+  { key: 'emprego-agro-parana',  urlKey: 'datageoparana.github.io/emprego-agro-parana', legacyUrlKey: 'avnergomes.github.io/emprego-agro-parana', name: 'Emprego Agro Parana', sheetId: '1_l73NZ9S3s1m3uhs94gWqrgpbVgdYE-C3SjVFYz4rdo', gids: [0],               trackingSheet: 'Tracking LGPD', kind: 'emprego' },
   { key: 'censo-parana',         urlKey: 'datageoparana.github.io/censo-parana', name: 'Censo Parana',         sheetId: '1vsO-5-FJbEY1OgyiCS-a5z4lW9YLkKR1HZlrATYR648', gids: [0],                   trackingSheet: 'Tracking LGPD', kind: 'censo' },
-  { key: 'credito-rural-parana', urlKey: 'avnergomes.github.io/credito-rural-parana', name: 'Credito Rural Parana', sheetId: '1_feiILubJUEi8F1_uhbgLTzTcGn33UjcWaMB0byOsF8', gids: [597680191],    trackingSheet: 'Tracking LGPD', kind: 'credito' },
-  { key: 'saude-parana',         urlKey: 'avnergomes.github.io/saude-parana',    name: 'Saude Parana',         sheetId: '1LgoCt8vXI4m-wCcK4v3MikEiCa9WYKIOKBR-DotuBjs', gids: [1319041410],          trackingSheet: 'Tracking LGPD', kind: 'saude' },
-  { key: 'seguranca-parana',     urlKey: 'avnergomes.github.io/seguranca-parana', name: 'Seguranca Parana',    sheetId: '1TWq7msys6BeQOf2eK_F6sg5_2lzXSqtxFtutR_W-1Ms', gids: [39482094],            trackingSheet: 'Tracking LGPD', kind: 'seguranca' },
+  { key: 'credito-rural-parana', urlKey: 'datageoparana.github.io/credito-rural-parana', legacyUrlKey: 'avnergomes.github.io/credito-rural-parana', name: 'Credito Rural Parana', sheetId: '1_feiILubJUEi8F1_uhbgLTzTcGn33UjcWaMB0byOsF8', gids: [597680191],    trackingSheet: 'Tracking LGPD', kind: 'credito' },
+  { key: 'saude-parana',         urlKey: 'datageoparana.github.io/saude-parana', legacyUrlKey: 'avnergomes.github.io/saude-parana',    name: 'Saude Parana',         sheetId: '1LgoCt8vXI4m-wCcK4v3MikEiCa9WYKIOKBR-DotuBjs', gids: [1319041410],          trackingSheet: 'Tracking LGPD', kind: 'saude' },
+  { key: 'seguranca-parana',     urlKey: 'datageoparana.github.io/seguranca-parana', legacyUrlKey: 'avnergomes.github.io/seguranca-parana', name: 'Seguranca Parana',    sheetId: '1TWq7msys6BeQOf2eK_F6sg5_2lzXSqtxFtutR_W-1Ms', gids: [39482094],            trackingSheet: 'Tracking LGPD', kind: 'seguranca' },
   { key: 'cwbtopo',              urlKey: 'cwbtopo.github.io',                    name: 'CWB Topografia',       sheetId: '1Owf1vtDOOYnTa8tIAwbJze6gucviOmqWp5NBRftg1g8', gids: [0],                   trackingSheet: 'Tracking LGPD', kind: 'cwbtopo' },
   { key: 'c2-parana',            urlKey: 'avnergomes.github.io/c2-parana',       name: 'C2 Parana',            sheetId: '1ggmbcGUTv5gw3i2VCDckEF-Yv2qtWSg8oZk66HA-FZ0', gids: [0],                   trackingSheet: 'Tracking LGPD', kind: 'c2parana' },
   { key: 'dayane-psicologia',    urlKey: 'dayanebuenogomes.github.io',           name: 'Dayane Psicologia',    sheetId: '1fWQcaXf8ttidVwMWcFPIBYFVJd5553o0OjrZw4MQ2WA', gids: [0],                   trackingSheet: 'Tracking LGPD', kind: 'psicologia' },
@@ -386,16 +386,22 @@ function handleTracking_(data) {
 function identifySite_(data) {
   var page = String(data.page || data.pathname || '');
   var origin = String(data.origin || '');
-  // Longest urlKey first so "avnergomes.github.io/portfolio" wins over a bare host.
-  var sites = SITES.slice().sort(function (a, b) { return b.urlKey.length - a.urlKey.length; });
-  for (var i = 0; i < sites.length; i++) {
-    var site = sites[i];
-    var parts = site.urlKey.split('/');
+  // Cada site casa pelo urlKey atual e, durante a migração para
+  // datageoparana.github.io, também pelo legacyUrlKey (avnergomes.github.io).
+  // Chave mais longa primeiro: "datageoparana.github.io/vbp-parana" vence o host do hub.
+  var keys = [];
+  SITES.forEach(function (site) {
+    keys.push({ site: site, urlKey: site.urlKey });
+    if (site.legacyUrlKey) keys.push({ site: site, urlKey: site.legacyUrlKey });
+  });
+  keys.sort(function (a, b) { return b.urlKey.length - a.urlKey.length; });
+  for (var i = 0; i < keys.length; i++) {
+    var parts = keys[i].urlKey.split('/');
     var host = parts[0];
     var path = parts.length > 1 ? '/' + parts.slice(1).join('/') : '';
     var hostMatch = page.indexOf(host) !== -1 || origin.indexOf(host) !== -1;
     if (!hostMatch) continue;
-    if (!path || page.indexOf(path) !== -1) return site;
+    if (!path || page.indexOf(path) !== -1) return keys[i].site;
   }
   return null;
 }
