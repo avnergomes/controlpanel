@@ -383,9 +383,19 @@ function handleTracking_(data) {
   return jsonResponse_({ status: 'success', site: site.name, campos: TRACKING_COLUMNS.length });
 }
 
-function identifySite_(data) {
+// Host e caminho do evento. Painéis enviam `page` = href completo (pode trazer
+// ?ref= com o endereço de outro painel); o hub envia só pathname + hash.
+function parsePage_(data) {
   var page = String(data.page || data.pathname || '');
-  var origin = String(data.origin || '');
+  var originHost = String(data.origin || '').replace(/^https?:\/\//, '').split('/')[0];
+  var m = page.match(/^https?:\/\/([^\/?#]+)([^?#]*)/);
+  var host = m ? m[1] : originHost;
+  var path = (m ? m[2] : page.split(/[?#]/)[0]) || '/';
+  return { host: host.toLowerCase(), path: path.charAt(0) === '/' ? path : '/' + path };
+}
+
+function identifySite_(data) {
+  var req = parsePage_(data);
   // Cada site casa pelo urlKey atual e, durante a migração para
   // datageoparana.github.io, também pelo legacyUrlKey (avnergomes.github.io).
   // Chave mais longa primeiro: "datageoparana.github.io/vbp-parana" vence o host do hub.
@@ -394,14 +404,12 @@ function identifySite_(data) {
     keys.push({ site: site, urlKey: site.urlKey });
     if (site.legacyUrlKey) keys.push({ site: site, urlKey: site.legacyUrlKey });
   });
-  keys.sort(function (a, b) { return b.urlKey.length - a.urlKey.length; });
+  keys.sort(function (x, y) { return y.urlKey.length - x.urlKey.length; });
   for (var i = 0; i < keys.length; i++) {
     var parts = keys[i].urlKey.split('/');
-    var host = parts[0];
+    if (parts[0].toLowerCase() !== req.host) continue;
     var path = parts.length > 1 ? '/' + parts.slice(1).join('/') : '';
-    var hostMatch = page.indexOf(host) !== -1 || origin.indexOf(host) !== -1;
-    if (!hostMatch) continue;
-    if (!path || page.indexOf(path) !== -1) return keys[i].site;
+    if (!path || req.path === path || req.path.indexOf(path + '/') === 0) return keys[i].site;
   }
   return null;
 }
