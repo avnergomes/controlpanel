@@ -26,7 +26,7 @@ describe("router", () => {
 
 describe("sites registry", () => {
   it("lists only sites still online outside the IDR server, in non-empty groups", () => {
-    expect(SITES.map((s) => s.key)).toEqual(["portfolio", "serra-do-mar", "aguasegura", "cwbtopo", "dayane-psicologia", "d3d"]);
+    expect(SITES.map((s) => s.key)).toEqual(["portfolio", "serra-do-mar", "cwbtopo", "dayane-psicologia", "d3d"]);
     for (const group of GROUPS) expect(sitesInGroup(group.key).length, group.key).toBeGreaterThan(0);
     for (const site of SITES) expect(GITHUB_ACCOUNTS.map((a) => a.toLowerCase())).toContain(site.repo.split("/")[0].toLowerCase());
   });

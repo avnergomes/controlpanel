@@ -37,10 +37,9 @@ const DAY = 86400000;
 const PROFILES = {
   portfolio: { perDay: 15, lastDaysAgo: 0.01 },
   cwbtopo: { perDay: 4, lastDaysAgo: 0.3, serverError: true }, // proxy error
-  "dayane-psicologia": { perDay: 6, lastDaysAgo: 3 },          // quiet
+  "dayane-psicologia": { perDay: 6, lastDaysAgo: 21 },         // silent
   d3d: { perDay: 0, lastDaysAgo: null, missing: true },        // absent from proxy SITES
   "serra-do-mar": { perDay: 6, lastDaysAgo: 9 },              // stale
-  aguasegura: { perDay: 9, lastDaysAgo: 21 },                 // silent
 };
 
 function hourWeight(hour) {
