@@ -9,9 +9,9 @@ test.describe("site view", () => {
     const errors = collectConsoleErrors(page);
     await login(page);
 
-    await page.click("#nav a[href='#/vbp-parana']");
-    await expect(page).toHaveURL(/#\/vbp-parana$/);
-    await expect(page.locator("#site-title")).toHaveText("VBP Paraná");
+    await page.click("#nav a[href='#/portfolio']");
+    await expect(page).toHaveURL(/#\/portfolio$/);
+    await expect(page.locator("#site-title")).toHaveText("Portfólio");
     await expect(page.locator("#site-meta .pill")).toBeVisible();
     await expect(page.locator("#site-kpis .kpi")).toHaveCount(5);
     await expect(page.locator("#site-pages .barlist-item").first()).toBeVisible();
@@ -25,15 +25,17 @@ test.describe("site view", () => {
     await page.selectOption("#site-period", "7d");
     await page.selectOption("#site-granularity", "hour");
     await expect(page.locator("#site-kpis .kpi").nth(3).locator(".kpi-label")).toHaveText("No período");
-    await expect(page.locator("#nav a[href='#/vbp-parana']")).toHaveClass(/active/);
+    await expect(page.locator("#nav a[href='#/portfolio']")).toHaveClass(/active/);
     expect(errors, errors.join("\n")).toEqual([]);
   });
 
   test("old bookmark routes and unknown routes still resolve", async ({ page }) => {
     await mockBackend(page);
     await login(page);
-    await page.goto("/#/site/portfolio");
-    await expect(page.locator("#site-title")).toHaveText("Portfólio");
+    await page.goto("/#/site/serra-do-mar");
+    await expect(page.locator("#site-title")).toHaveText("Serra do Mar WebGIS");
+    await page.goto("/#/vbp-parana"); // migrated to the IDR server
+    await expect(page.locator("#view-overview")).toBeVisible();
     await page.goto("/#/does-not-exist");
     await expect(page.locator("#view-overview")).toBeVisible();
   });
@@ -49,16 +51,16 @@ test.describe("site view", () => {
   test("CSV export downloads the current site's period", async ({ page }) => {
     await mockBackend(page);
     await login(page);
-    await page.goto("/#/precos-diarios");
+    await page.goto("/#/dayane-psicologia");
     await expect(page.locator("#site-latest tr").first()).toBeVisible();
     const [download] = await Promise.all([page.waitForEvent("download"), page.click("#export-btn")]);
-    expect(download.suggestedFilename()).toMatch(/^observatory-precos-diarios-\d{8}\.csv$/);
+    expect(download.suggestedFilename()).toMatch(/^observatory-dayane-psicologia-\d{8}\.csv$/);
     const path = await download.path();
     const { readFileSync } = await import("node:fs");
     const content = readFileSync(path, "utf8");
     expect(content.charCodeAt(0)).toBe(0xfeff);
     expect(content.split("\r\n").length).toBeGreaterThan(10);
-    expect(content).toContain("precos-diarios");
+    expect(content).toContain("dayane-psicologia");
   });
 });
 

@@ -2,7 +2,8 @@
 // only need to cover genuinely different spellings, not casing variants.
 //
 // Every site that uses the unified LGPD tracker ("Tracking LGPD" sheet, 19 anonymous
-// columns) shares the `lgpd` schema. Older sites keep their historical column names.
+// columns) shares the `lgpd` schema. The portfolio sheet keeps its
+// historical column names.
 
 const LGPD_BASE = Object.freeze({
   timestamp: ["timestamp"],
@@ -39,16 +40,6 @@ const withOverrides = (overrides) => Object.freeze({ ...LGPD_BASE, ...overrides 
 export const FIELD_SCHEMAS = Object.freeze({
   lgpd: LGPD_BASE,
 
-  datageo: withOverrides({
-    sessionId: ["sessionId", "session id"],
-    userAgent: ["userAgent", "user agent"],
-    screenWidth: ["screenWidth", "screen width"],
-    screenHeight: ["screenHeight", "screen height"],
-    firstContentfulPaint: ["firstContentfulPaint"],
-    domInteractiveTime: ["domInteractiveTime"],
-    isMobile: ["isMobile", "is mobile"],
-  }),
-
   portfolio: withOverrides({
     timestamp: ["client timestamp", "timestamp"],
     url: ["page url", "url", "page"],
@@ -61,53 +52,6 @@ export const FIELD_SCHEMAS = Object.freeze({
     loadTime: ["page load time (ms)", "page load time", "pageLoadTime", "loadTime"],
     firstContentfulPaint: ["first contentful paint", "firstContentfulPaint"],
     domInteractiveTime: ["dom interactive time", "domInteractiveTime"],
-    isMobile: ["isMobile", "is mobile"],
-  }),
-
-  precos: withOverrides({
-    url: ["url", "page"],
-    path: ["caminho", "pathname", "path"],
-    sessionId: ["session id", "sessionId"],
-    userAgent: ["user agent", "userAgent"],
-    os: ["os", "sistema operacional"],
-    browser: ["browser", "navegador"],
-    screenWidth: ["screenWidth", "screen width"],
-    screenHeight: ["screenHeight", "screen height"],
-    firstContentfulPaint: ["firstContentfulPaint", "first contentful paint"],
-    domInteractiveTime: ["domInteractiveTime", "dom interactive time"],
-    isMobile: ["isMobile", "is mobile"],
-  }),
-
-  comex: withOverrides({
-    sessionId: ["sessionId", "session id"],
-    userAgent: ["userAgent", "user agent"],
-    screenWidth: ["screenWidth", "screen width"],
-    screenHeight: ["screenHeight", "screen height"],
-    firstContentfulPaint: ["firstContentfulPaint"],
-    domInteractiveTime: ["domInteractiveTime"],
-    isMobile: ["isMobile", "is mobile"],
-  }),
-
-  emprego: withOverrides({
-    sessionId: ["sessionId", "session id"],
-    utmTerm: [],
-    utmContent: [],
-    pageTitle: [],
-  }),
-
-  vbp: withOverrides({
-    timestamp: ["timestamp", "date"],
-    url: ["url", "page url", "page"],
-    timezone: ["timezone", "fuso horario", "fuso horário", "fuso", "time zone", "tz", "k"],
-    timezonePattern: /(fuso|time\s*zone|timezone|tz)/i,
-    sessionId: ["sessionId", "session id"],
-    userAgent: ["userAgent", "user agent"],
-    os: ["os", "sistema operacional"],
-    browser: ["browser", "navegador"],
-    screenWidth: ["screenWidth", "screen width"],
-    screenHeight: ["screenHeight", "screen height"],
-    firstContentfulPaint: ["firstContentfulPaint", "first contentful paint"],
-    domInteractiveTime: ["domInteractiveTime", "dom interactive time"],
     isMobile: ["isMobile", "is mobile"],
   }),
 });

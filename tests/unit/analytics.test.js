@@ -9,7 +9,7 @@ const NOW = new Date("2026-09-05T15:30:00.000Z"); // 12:30 in America/Sao_Paulo
 const SP = -180;
 
 const row = (minutesAgo, extra = {}) => ({
-  siteKey: "vbp-parana",
+  siteKey: "serra-do-mar",
   ts: new Date(NOW.getTime() - minutesAgo * 60000),
   path: "/",
   referrer: "direct",
@@ -81,7 +81,7 @@ describe("series", () => {
     const { buckets, series, totals } = bucketSeries(rows, "day", SP);
     expect(buckets).toHaveLength(3);
     expect(series["portfolio"]).toEqual([1, 0, 0]);
-    expect(series["vbp-parana"]).toEqual([0, 0, 1]);
+    expect(series["serra-do-mar"]).toEqual([0, 0, 1]);
     expect(totals).toEqual([1, 0, 1]);
   });
 

@@ -41,8 +41,8 @@ test.describe("login and overview", () => {
     await expect(alerts).toHaveCount(4);
     await expect(page.locator("#ov-alerts .alert--error .alert-site")).toHaveText("CWB Topografia");
     await expect(page.locator("#ov-alerts .alert--missing .alert-site")).toHaveText("D3D Inovação");
-    await expect(page.locator("#ov-alerts .alert--silent .alert-site")).toHaveText("Segurança Paraná");
-    await expect(page.locator("#ov-alerts .alert--stale .alert-site")).toHaveText("Crédito Rural Paraná");
+    await expect(page.locator("#ov-alerts .alert--silent .alert-site")).toHaveText("Água Segura");
+    await expect(page.locator("#ov-alerts .alert--stale .alert-site")).toHaveText("Serra do Mar WebGIS");
 
     await expect(page.locator("#ov-ranking .barlist-item")).toHaveCount(SITES.length);
     await expect(page.locator("#ov-pages .barlist-item").first()).toBeVisible();
@@ -66,6 +66,7 @@ test.describe("login and overview", () => {
     await expect(page.locator("#nav .nav-link")).toHaveCount(2 + SITES.length);
     await expect(page.locator("#nav .nav-dot--live, #nav .nav-dot--active")).not.toHaveCount(0);
     await expect(page.locator("#nav .nav-dot--error")).toHaveCount(1);
+    await expect(page.locator("#nav .nav-dot--quiet")).toHaveCount(1);
 
     // Period switch re-renders labels.
     await page.selectOption("#ov-period", "30d");

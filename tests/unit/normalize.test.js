@@ -6,14 +6,14 @@ import {
 import { siteOf } from "../../src/sites.js";
 
 const lgpdRow = {
-  site: "Censo Parana",
+  site: "Serra do Mar",
   timestamp: "2026-09-04T13:05:00.000Z",
   timezone: "America/Sao_Paulo",
   timezoneOffset: 180,
-  page: "https://datageoparana.github.io/censo-parana/mapa?x=1",
-  pathname: "/censo-parana/mapa",
+  page: "https://avnergomes.github.io/serra-do-mar-webgis/mapa?x=1",
+  pathname: "/serra-do-mar-webgis/mapa",
   referrer: "https://www.google.com/",
-  pageTitle: "Censo · Mapa",
+  pageTitle: "Serra · Mapa",
   language: "pt-BR",
   deviceType: "mobile",
   screenOrientation: "portrait",
@@ -29,10 +29,10 @@ const lgpdRow = {
 
 describe("normalizeRow", () => {
   it("maps the unified LGPD schema", () => {
-    const row = normalizeRow(lgpdRow, "censo-parana", "lgpd");
-    expect(row.siteKey).toBe("censo-parana");
+    const row = normalizeRow(lgpdRow, "serra-do-mar", "lgpd");
+    expect(row.siteKey).toBe("serra-do-mar");
     expect(row.ts.toISOString()).toBe("2026-09-04T13:05:00.000Z");
-    expect(row.path).toBe("/censo-parana/mapa");
+    expect(row.path).toBe("/serra-do-mar-webgis/mapa");
     expect(row.deviceType).toBe("Mobile");
     expect(row.isMobile).toBe(true);
     expect(row.loadTime).toBe(1234);
@@ -49,9 +49,9 @@ describe("normalizeRow", () => {
   });
 
   it("finds a timestamp by pattern or by ISO value when the header is unknown", () => {
-    const byPattern = normalizeRow({ "Data de acesso": "2026-02-02T10:00:00Z", page: "/" }, "vbp-parana", "vbp");
+    const byPattern = normalizeRow({ "Data de acesso": "2026-02-02T10:00:00Z", page: "/" }, "portfolio", "portfolio");
     expect(byPattern.ts.toISOString()).toBe("2026-02-02T10:00:00.000Z");
-    const byValue = normalizeRow({ weird: "2026-03-03T10:00:00Z", page: "/" }, "vbp-parana", "vbp");
+    const byValue = normalizeRow({ weird: "2026-03-03T10:00:00Z", page: "/" }, "portfolio", "portfolio");
     expect(byValue.ts.toISOString()).toBe("2026-03-03T10:00:00.000Z");
   });
 
@@ -63,20 +63,15 @@ describe("normalizeRow", () => {
 
   it("derives os/browser/device from the user agent for legacy schemas", () => {
     const ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
-    const row = normalizeRow({ timestamp: "2026-01-01T00:00:00Z", "User Agent": ua }, "datageoparana", "datageo");
+    const row = normalizeRow({ timestamp: "2026-01-01T00:00:00Z", "User Agent": ua }, "portfolio", "portfolio");
     expect(row.os).toBe("iOS");
     expect(row.browser).toBe("Safari");
     expect(row.deviceType).toBe("Mobile");
   });
 
-  it("uses the VBP timezone pattern fallback", () => {
-    const row = normalizeRow({ timestamp: "2026-01-01T00:00:00Z", "Fuso horário do visitante": "Europe/Lisbon" }, "vbp-parana", "vbp");
-    expect(row.timezone).toBe("Europe/Lisbon");
-  });
-
   it("does not mutate the input row", () => {
     const input = { ...lgpdRow };
-    normalizeRow(input, "censo-parana", "lgpd");
+    normalizeRow(input, "serra-do-mar", "lgpd");
     expect(input).toEqual(lgpdRow);
   });
 });

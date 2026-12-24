@@ -125,16 +125,12 @@ export function normalizeRow(row, siteKey, kind, schema = FIELD_SCHEMAS[kind]) {
   const userAgent = String(pick(lookup, schema.userAgent) || "");
   const derived = userAgent ? parseUserAgent(userAgent) : { os: "", browser: "", deviceType: "" };
 
-  const timezone = schema.timezonePattern
-    ? pick(lookup, schema.timezone) || pickByPattern(row, schema.timezonePattern) || ""
-    : pick(lookup, schema.timezone) || "";
+  const timezone = pick(lookup, schema.timezone) || "";
 
   const deviceType = normalizeDeviceType(pick(lookup, schema.deviceType) || derived.deviceType);
   const isMobileRaw = schema.isMobile?.length ? parseBool(pick(lookup, schema.isMobile)) : undefined;
 
-  const returning = kind === "emprego"
-    ? undefined
-    : parseBool(pick(lookup, RETURNING_FIELDS) ?? pickByPattern(row, RETURNING_PATTERN));
+  const returning = parseBool(pick(lookup, RETURNING_FIELDS) ?? pickByPattern(row, RETURNING_PATTERN));
 
   return {
     siteKey,

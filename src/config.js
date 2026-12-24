@@ -18,7 +18,7 @@ export const CONFIG = Object.freeze({
   silentAfterDays: 14,
   // Localstorage keys (bump when the shape changes).
   cacheKey: "controlpanel-cache-v7",
-  githubCacheKey: "controlpanel-github-v1",
+  githubCacheKey: "controlpanel-github-v2",
   sessionKey: "controlpanel-session-token",
   notifyKey: "controlpanel-notify",
 });

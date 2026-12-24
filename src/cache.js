@@ -5,6 +5,7 @@
 // limited to the most recent rows that fit the quota. A partial cache is flagged so the
 // next refresh asks the proxy for the full history instead of a delta.
 import { CONFIG } from "./config.js";
+import { siteOf } from "./sites.js";
 
 const MAX_BYTES = 4_500_000; // stay under common 5 MB quotas
 const MAX_ROWS = 40_000;
@@ -93,7 +94,8 @@ export function loadRows(maxAgeMinutes = CONFIG.cacheMinutes) {
   if (!cached || cached.v !== 7 || !Array.isArray(cached.values)) return null;
   const fetchedAt = cached.fetchedAt ? new Date(cached.fetchedAt) : null;
   const ageMinutes = fetchedAt ? (Date.now() - fetchedAt.getTime()) / 60000 : Infinity;
-  const rows = unpackRows(cached.fields || FIELDS, cached.values);
+  // Rows of sites removed from the registry would survive delta merges and inflate totals.
+  const rows = unpackRows(cached.fields || FIELDS, cached.values).filter((row) => siteOf(row.siteKey));
   return {
     rows,
     fetchedAt,

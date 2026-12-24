@@ -1,7 +1,9 @@
 # Observatory · Control Panel
 
-Painel estático (GitHub Pages) que monitora os pageviews anônimos dos sites do ecossistema
-Datageo Paraná, do portfólio e de sites de clientes. Sem cookies, sem IP, sem identificação
+Painel estático (GitHub Pages) que monitora os pageviews anônimos do portfólio, do
+Serra do Mar WebGIS, do Água Segura e de sites de clientes.
+O Datageo Paraná (hub e dez painéis) e o DGP Comando foram para o servidor do IDR em 2026-12 e são
+medidos lá; o C2 Paraná foi desativado. Nenhum deles aparece mais aqui. Sem cookies, sem IP, sem identificação
 de visitante: só os 18 campos do snippet LGPD (`tracking-snippet-lgpd.html`).
 
 **Produção:** https://avnergomes.github.io/controlpanel/
@@ -63,6 +65,9 @@ Segredos ficam fora do git: `server/secrets.gs` (ignorado) ou *Script Properties
 (`PASSWORD_HASH`, `PASSWORD_SALT` opcional).
 
 Publicação com clasp (`npm run gas:push` e `npm run gas:deploy`): ver `MIGRATION_NOTES.md`.
+
+O `SITES` do Apps Script ainda lista os sites migrados: as planilhas guardam o histórico e o
+endpoint atende o cadastro antigo do Datageo. O painel ignora essas entradas.
 
 ## Segurança e LGPD
 

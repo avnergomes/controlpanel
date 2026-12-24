@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { parseRoute, routeHash } from "../../src/router.js";
 import { toCsv } from "../../src/export.js";
 import { untrackedPages, pagesUrl, summarize } from "../../src/views/github.js";
-import { SITES, siteByRepo, OWN_HOSTS } from "../../src/sites.js";
+import { SITES, GROUPS, GITHUB_ACCOUNTS, siteByRepo, sitesInGroup, OWN_HOSTS } from "../../src/sites.js";
 import { FIELD_SCHEMAS } from "../../src/schemas.js";
 import { formatRelative, formatDelta, formatMs, formatCompact } from "../../src/format.js";
 import { regionOf, geoBucket, zoneOffsetMinutes } from "../../src/geo.js";
@@ -12,9 +12,11 @@ describe("router", () => {
     expect(parseRoute("")).toEqual({ view: "overview", siteKey: null });
     expect(parseRoute("#/overview")).toEqual({ view: "overview", siteKey: null });
     expect(parseRoute("#/github")).toEqual({ view: "github", siteKey: null });
-    expect(parseRoute("#/vbp-parana")).toEqual({ view: "site", siteKey: "vbp-parana" });
-    expect(parseRoute("#/site/vbp-parana/")).toEqual({ view: "site", siteKey: "vbp-parana" });
+    expect(parseRoute("#/serra-do-mar")).toEqual({ view: "site", siteKey: "serra-do-mar" });
+    expect(parseRoute("#/site/serra-do-mar/")).toEqual({ view: "site", siteKey: "serra-do-mar" });
     expect(parseRoute("#/nope").view).toBe("overview");
+    expect(parseRoute("#/vbp-parana").view).toBe("overview"); // migrated to the IDR server
+    expect(parseRoute("#/c2-parana").view).toBe("overview"); // shut down
   });
 
   it("round-trips through routeHash", () => {
@@ -23,6 +25,12 @@ describe("router", () => {
 });
 
 describe("sites registry", () => {
+  it("lists only sites still online outside the IDR server, in non-empty groups", () => {
+    expect(SITES.map((s) => s.key)).toEqual(["portfolio", "serra-do-mar", "aguasegura", "cwbtopo", "dayane-psicologia", "d3d"]);
+    for (const group of GROUPS) expect(sitesInGroup(group.key).length, group.key).toBeGreaterThan(0);
+    for (const site of SITES) expect(GITHUB_ACCOUNTS.map((a) => a.toLowerCase())).toContain(site.repo.split("/")[0].toLowerCase());
+  });
+
   it("has unique keys, codes and colors, and every kind has a schema", () => {
     const keys = new Set(SITES.map((s) => s.key));
     const codes = new Set(SITES.map((s) => s.code));
@@ -34,7 +42,7 @@ describe("sites registry", () => {
   });
 
   it("cross-references repos case-insensitively", () => {
-    expect(siteByRepo("DataGeoParana/VBP-Parana").key).toBe("vbp-parana");
+    expect(siteByRepo("AvnerGomes/Serra-do-Mar-WebGIS").key).toBe("serra-do-mar");
     expect(siteByRepo("x/y")).toBeNull();
     expect(OWN_HOSTS).toContain("datageoparana.github.io");
   });
@@ -58,7 +66,7 @@ describe("github helpers", () => {
 
   it("untrackedPages lists Pages repos not in the registry, newest push first", () => {
     const repos = [
-      repo("datageoparana", "vbp-parana"),
+      repo("avnergomes", "serra-do-mar-webgis"),
       repo("avnergomes", "clt-brasil", { pushedAt: "2026-08-01T00:00:00Z" }),
       repo("avnergomes", "serra", { pushedAt: "2026-08-20T00:00:00Z" }),
       repo("avnergomes", "nopages", { hasPages: false }),
@@ -75,7 +83,7 @@ describe("github helpers", () => {
   });
 
   it("summarize counts monitored, untracked and stale repos", () => {
-    const s = summarize([repo("datageoparana", "vbp-parana", { openIssues: 3, stars: 1 }), repo("avnergomes", "old", { pushedAt: "2026-01-01T00:00:00Z" })], NOW);
+    const s = summarize([repo("avnergomes", "serra-do-mar-webgis", { openIssues: 3, stars: 1 }), repo("avnergomes", "old", { pushedAt: "2026-01-01T00:00:00Z" })], NOW);
     expect(s).toMatchObject({ total: 2, withPages: 2, monitored: 1, untracked: 1, stale: 1, openIssues: 3, stars: 1, pushedLast7d: 1 });
   });
 });

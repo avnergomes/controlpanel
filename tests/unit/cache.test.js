@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
-import { packRows, unpackRows } from "../../src/cache.js";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { packRows, unpackRows, loadRows, saveRows } from "../../src/cache.js";
 import { referrerHosts, languageOf } from "../../src/analytics.js";
 
 const FIELDS = [
@@ -33,6 +33,17 @@ describe("cache pack/unpack", () => {
   it("skips rows whose timestamp is corrupted", () => {
     const rows = unpackRows(FIELDS, [["d3d", "garbage", ...new Array(FIELDS.length - 2).fill(null)]]);
     expect(rows).toEqual([]);
+  });
+});
+
+describe("loadRows", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it("drops cached rows of sites that left the registry", () => {
+    const data = new Map();
+    vi.stubGlobal("localStorage", { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, v), removeItem: (k) => data.delete(k) });
+    const ts = new Date("2026-12-01T10:00:00Z");
+    saveRows([{ siteKey: "vbp-parana", ts }, { siteKey: "d3d", ts }], { fetchedAt: ts });
+    expect(loadRows().rows.map((r) => r.siteKey)).toEqual(["d3d"]);
   });
 });
 

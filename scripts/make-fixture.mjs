@@ -35,25 +35,12 @@ const DAY = 86400000;
 
 // Per-site profile: daily volume and recency behaviour to exercise every health state.
 const PROFILES = {
-  datageoparana: { perDay: 40, lastDaysAgo: 0 },
-  "vbp-parana": { perDay: 28, lastDaysAgo: 0 },
-  "precos-diarios": { perDay: 35, lastDaysAgo: 0 },
-  "precos-florestais": { perDay: 12, lastDaysAgo: 0.2 },
-  "precos-terras": { perDay: 9, lastDaysAgo: 0.5 },
-  "comexstat-parana": { perDay: 7, lastDaysAgo: 2 },
-  "emprego-agro-parana": { perDay: 6, lastDaysAgo: 3 },
-  "censo-parana": { perDay: 5, lastDaysAgo: 1 },
-  "credito-rural-parana": { perDay: 4, lastDaysAgo: 9 },      // stale
-  "saude-parana": { perDay: 3, lastDaysAgo: 0.1 },
-  "seguranca-parana": { perDay: 2, lastDaysAgo: 21 },         // silent
-  "c2-parana": { perDay: 3, lastDaysAgo: 0.05 },
   portfolio: { perDay: 15, lastDaysAgo: 0.01 },
   cwbtopo: { perDay: 4, lastDaysAgo: 0.3, serverError: true }, // proxy error
-  "dayane-psicologia": { perDay: 6, lastDaysAgo: 0.02 },
+  "dayane-psicologia": { perDay: 6, lastDaysAgo: 3 },          // quiet
   d3d: { perDay: 0, lastDaysAgo: null, missing: true },        // absent from proxy SITES
-  "serra-do-mar": { perDay: 6, lastDaysAgo: 0.4 },
-  aguasegura: { perDay: 9, lastDaysAgo: 0.08 },
-  "dgp-comando": { perDay: 18, lastDaysAgo: 0.02 },
+  "serra-do-mar": { perDay: 6, lastDaysAgo: 9 },              // stale
+  aguasegura: { perDay: 9, lastDaysAgo: 21 },                 // silent
 };
 
 function hourWeight(hour) {

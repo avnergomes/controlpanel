@@ -139,7 +139,7 @@ window.__I18N__ = {
       access: "Iniciar Sessão",
       accessLabel: "Senha de acesso",
       accessFooter: "SYS::v3.0 · obs-control",
-      accessDescription: "Telemetria do ecossistema datageoparaná. Autorização necessária.",
+      accessDescription: "Telemetria de sites pessoais, institucionais e de clientes. Autorização necessária.",
     },
     lang: {
       label: "Idioma",
@@ -285,7 +285,7 @@ window.__I18N__ = {
       access: "Start Session",
       accessLabel: "Access password",
       accessFooter: "SYS::v3.0 · obs-control",
-      accessDescription: "Telemetry for the datageoparaná ecosystem. Authorisation required.",
+      accessDescription: "Telemetry for personal, institutional and client sites. Authorisation required.",
     },
     lang: {
       label: "Language",
@@ -431,7 +431,7 @@ window.__I18N__ = {
       access: "Iniciar Sesión",
       accessLabel: "Contraseña de acceso",
       accessFooter: "SYS::v3.0 · obs-control",
-      accessDescription: "Telemetría del ecosistema datageoparaná. Autorización requerida.",
+      accessDescription: "Telemetría de sitios personales, institucionales y de clientes. Autorización requerida.",
     },
     lang: {
       label: "Idioma",
