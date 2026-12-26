@@ -76,7 +76,7 @@ function renderHeader(site, health, now, quality) {
   replace(meta,
     health ? healthPill(health.state) : null,
     h("a", { class: "site-url mono", text: site.url.replace(/^https?:\/\//, ""), attrs: { href: site.url, target: "_blank", rel: "noopener" } }),
-    h("a", { class: "site-repo mono", text: site.repo, attrs: { href: `https://github.com/${site.repo}`, target: "_blank", rel: "noopener" } }),
+    ...(site.repo ? [h("a", { class: "site-repo mono", text: site.repo, attrs: { href: `https://github.com/${site.repo}`, target: "_blank", rel: "noopener" } })] : []),
     group ? h("span", { class: "site-group", text: group.label }) : null,
     health && health.lastTs ? h("span", { class: "site-last", text: `último pageview ${formatRelative(health.lastTs, now)} atrás` }) : null,
     quality && quality.dropped > 0 ? h("span", { class: "site-quality", text: `${quality.dropped} linha(s) da planilha sem data válida ignoradas`, attrs: { title: "Qualidade: linhas recebidas do proxy que não puderam ser interpretadas" } }) : null,

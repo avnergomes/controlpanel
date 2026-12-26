@@ -139,7 +139,7 @@ window.__I18N__ = {
       access: "Iniciar Sessão",
       accessLabel: "Senha de acesso",
       accessFooter: "SYS::v3.0 · obs-control",
-      accessDescription: "Telemetria de sites pessoais e de clientes. Autorização necessária.",
+      accessDescription: "Telemetria de sites pessoais, de clientes e de jogos. Autorização necessária.",
     },
     lang: {
       label: "Idioma",
@@ -285,7 +285,7 @@ window.__I18N__ = {
       access: "Start Session",
       accessLabel: "Access password",
       accessFooter: "SYS::v3.0 · obs-control",
-      accessDescription: "Telemetry for personal and client sites. Authorisation required.",
+      accessDescription: "Telemetry for personal, client and game sites. Authorisation required.",
     },
     lang: {
       label: "Language",
@@ -431,7 +431,7 @@ window.__I18N__ = {
       access: "Iniciar Sesión",
       accessLabel: "Contraseña de acceso",
       accessFooter: "SYS::v3.0 · obs-control",
-      accessDescription: "Telemetría de sitios personales y de clientes. Autorización requerida.",
+      accessDescription: "Telemetría de sitios personales, de clientes y de juegos. Autorización requerida.",
     },
     lang: {
       label: "Idioma",

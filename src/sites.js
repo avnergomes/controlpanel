@@ -5,11 +5,12 @@
 //
 // color: Okabe-Ito based, colorblind-safe, used only where sites are compared.
 // kind:  which FIELD_SCHEMAS entry normalizes this site's spreadsheet rows.
-// repo:  owner/name on GitHub (for the Repositórios view cross-reference).
+// repo:  owner/name on GitHub (for the Repositórios view cross-reference); null if there is none.
 
 export const GROUPS = Object.freeze([
   { key: "pessoal", label: "Pessoal" },
   { key: "clientes", label: "Clientes" },
+  { key: "jogos", label: "Jogos" },
 ]);
 
 export const SITES = Object.freeze([
@@ -18,6 +19,9 @@ export const SITES = Object.freeze([
   { key: "cwbtopo", name: "CWB Topografia", short: "CWBTopo", code: "14", kind: "lgpd", color: "#b6a682", url: "https://cwbtopo.github.io/", repo: "cwbtopo/cwbtopo.github.io", group: "clientes" },
   { key: "dayane-psicologia", name: "Dayane Psicologia", short: "Dayane", code: "15", kind: "lgpd", color: "#84a98c", url: "https://dayanebuenogomes.github.io/", repo: "dayanebuenogomes/dayanebuenogomes.github.io", group: "clientes" },
   { key: "d3d", name: "D3D Inovação", short: "D3D", code: "16", kind: "lgpd", color: "#fb7185", url: "https://d3dinovacao.github.io/", repo: "d3dinovacao/d3dinovacao.github.io", group: "clientes" },
+  { key: "taberna", name: "A Taberna", short: "Taberna", code: "19", kind: "lgpd", color: "#f97316", url: "https://taberna-wqsf.onrender.com/", repo: "avnergomes/thetavern", group: "jogos" },
+  { key: "pinhao-e-aco", name: "Pinhão & Aço", short: "Pinhão & Aço", code: "20", kind: "lgpd", color: "#c084fc", url: "https://pinhao-e-aco.avnerpaesgomes.workers.dev/", repo: null, group: "jogos" },
+  { key: "piazada", name: "Piazada", short: "Piazada", code: "21", kind: "lgpd", color: "#38bdf8", url: "https://piazada.pages.dev/", repo: null, group: "jogos" },
 ]);
 
 // GitHub accounts scanned by the Repositórios view (public API, no token needed).
@@ -29,7 +33,7 @@ export const GITHUB_ACCOUNTS = Object.freeze([
 ]);
 
 const BY_KEY = new Map(SITES.map((site) => [site.key, site]));
-const BY_REPO = new Map(SITES.map((site) => [site.repo.toLowerCase(), site]));
+const BY_REPO = new Map(SITES.filter((site) => site.repo).map((site) => [site.repo.toLowerCase(), site]));
 
 export function siteOf(key) {
   return BY_KEY.get(key) || null;

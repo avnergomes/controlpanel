@@ -660,6 +660,7 @@ window.__I18N_TEXT_MAP__ = (function () {
     ["Repositórios", "Repositories", "Repositorios"],
     ["Pessoal", "Personal", "Personal"],
     ["Clientes", "Clients", "Clientes"],
+    ["Jogos", "Games", "Juegos"],
     ["Pageviews anônimos (LGPD, sem cookies nem IP) de todos os sites. Os cards usam janelas fixas; os painéis seguem o período escolhido.",
       "Anonymous pageviews (LGPD, no cookies or IP) across all sites. Cards use fixed windows; panels follow the selected period.",
       "Visitas anónimas (LGPD, sin cookies ni IP) de todos los sitios. Las tarjetas usan ventanas fijas; los paneles siguen el período elegido."],

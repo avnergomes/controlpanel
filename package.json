@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Observatory: painel de telemetria (pageviews anonimos, LGPD) de sites pessoais e de clientes.",
+  "description": "Observatory: painel de telemetria (pageviews anonimos, LGPD) de sites pessoais, de clientes e de jogos.",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",

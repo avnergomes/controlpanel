@@ -26,9 +26,9 @@ describe("router", () => {
 
 describe("sites registry", () => {
   it("lists only sites still online outside the IDR server, in non-empty groups", () => {
-    expect(SITES.map((s) => s.key)).toEqual(["portfolio", "serra-do-mar", "cwbtopo", "dayane-psicologia", "d3d"]);
+    expect(SITES.map((s) => s.key)).toEqual(["portfolio", "serra-do-mar", "cwbtopo", "dayane-psicologia", "d3d", "taberna", "pinhao-e-aco", "piazada"]);
     for (const group of GROUPS) expect(sitesInGroup(group.key).length, group.key).toBeGreaterThan(0);
-    for (const site of SITES) expect(GITHUB_ACCOUNTS.map((a) => a.toLowerCase())).toContain(site.repo.split("/")[0].toLowerCase());
+    for (const site of SITES.filter((s) => s.repo)) expect(GITHUB_ACCOUNTS.map((a) => a.toLowerCase())).toContain(site.repo.split("/")[0].toLowerCase());
   });
 
   it("has unique keys, codes and colors, and every kind has a schema", () => {

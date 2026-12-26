@@ -25,6 +25,9 @@ describe("identifySite_", () => {
     ["portfolio continua no host antigo", `${OLD}/portfolio/`, OLD, "portfolio"],
     ["caminho que só começa igual não casa", `${HUB}/vbp-parana-teste/`, HUB, "datageoparana"],
     ["page vazio usa a origem", "", HUB, "datageoparana"],
+    ["A Taberna", "https://taberna-wqsf.onrender.com/", "https://taberna-wqsf.onrender.com", "taberna"],
+    ["Pinhão & Aço", "https://pinhao-e-aco.avnerpaesgomes.workers.dev/", "https://pinhao-e-aco.avnerpaesgomes.workers.dev", "pinhao-e-aco"],
+    ["Piazada", "https://piazada.pages.dev/", "https://piazada.pages.dev", "piazada"],
     ["origem desconhecida", "/x/", "https://evil.example.com", null],
   ])("%s", (_label, page, origin, expected) => {
     expect(keyOf(page, origin)).toBe(expected);
@@ -32,5 +35,11 @@ describe("identifySite_", () => {
 
   it("aceita a origem nova", () => {
     expect(gas.isAllowedOrigin_(HUB)).toBe(true);
+  });
+
+  it("aceita os três jogos e recusa vizinhos no mesmo provedor", () => {
+    for (const host of ["taberna-wqsf.onrender.com", "pinhao-e-aco.avnerpaesgomes.workers.dev", "piazada.pages.dev"]) expect(gas.isAllowedOrigin_(`https://${host}`)).toBe(true);
+    expect(gas.isAllowedOrigin_("https://taberna.pages.dev")).toBe(false);
+    expect(gas.isAllowedOrigin_("https://1a2b3c4d.piazada.pages.dev")).toBe(false);
   });
 });

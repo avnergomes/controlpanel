@@ -57,6 +57,9 @@ var SITES = [
   { key: 'serra-do-mar',         urlKey: 'avnergomes.github.io/serra-do-mar-webgis', name: 'Serra do Mar WebGIS', sheetId: '',                                          gids: [],                    trackingSheet: 'Tracking LGPD', kind: 'lgpd' },
   { key: 'aguasegura',           urlKey: 'aguasegura.github.io',                 name: 'Agua Segura',          sheetId: '',                                             gids: [],                    trackingSheet: 'Tracking LGPD', kind: 'lgpd' },
   { key: 'dgp-comando',          urlKey: 'dgp-comando.github.io',                name: 'DGP Comando',          sheetId: '',                                             gids: [],                    trackingSheet: 'Tracking LGPD', kind: 'lgpd' },
+  { key: 'taberna', urlKey: 'taberna-wqsf.onrender.com', name: 'A Taberna', sheetId: '', gids: [], trackingSheet: 'Tracking LGPD', kind: 'lgpd' },
+  { key: 'pinhao-e-aco', urlKey: 'pinhao-e-aco.avnerpaesgomes.workers.dev', name: 'Pinhao e Aco', sheetId: '', gids: [], trackingSheet: 'Tracking LGPD', kind: 'lgpd' },
+  { key: 'piazada', urlKey: 'piazada.pages.dev', name: 'Piazada', sheetId: '', gids: [], trackingSheet: 'Tracking LGPD', kind: 'lgpd' },
 ];
 
 var ALLOWED_ORIGINS = [
@@ -67,6 +70,9 @@ var ALLOWED_ORIGINS = [
   'https://d3dinovacao.github.io',
   'https://aguasegura.github.io',
   'https://dgp-comando.github.io',
+  'https://taberna-wqsf.onrender.com',
+  'https://pinhao-e-aco.avnerpaesgomes.workers.dev',
+  'https://piazada.pages.dev',
   'http://localhost',
   'http://127.0.0.1',
 ];

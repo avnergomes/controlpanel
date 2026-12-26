@@ -126,7 +126,7 @@ function buildGithub() {
     htmlUrl: `https://github.com/${owner}/${name}`, homepage: extra.homepage || "", size: 1200, defaultBranch: "main",
   });
   const repos = [
-    ...SITES.map((site, i) => {
+    ...SITES.filter((site) => site.repo).map((site, i) => {
       const [owner, name] = site.repo.split("/");
       return repo(owner, name, { pushedDays: i * 2, openIssues: i % 3 === 0 ? 20 : 0, stars: i % 4 === 0 ? 1 : 0, homepage: site.url });
     }),

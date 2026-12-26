@@ -1,7 +1,7 @@
 # Observatory · Control Panel
 
 Painel estático (GitHub Pages) que monitora os pageviews anônimos do portfólio, do
-Serra do Mar WebGIS e de sites de clientes.
+Serra do Mar WebGIS, de sites de clientes e de três jogos (A Taberna, Pinhão & Aço e Piazada).
 O Datageo Paraná (hub e dez painéis), o DGP Comando e o Água Segura foram para o servidor do IDR em 2026-12 e são
 medidos lá; o C2 Paraná foi desativado. Nenhum deles aparece mais aqui. Sem cookies, sem IP, sem identificação
 de visitante: só os 18 campos do snippet LGPD (`tracking-snippet-lgpd.html`).
