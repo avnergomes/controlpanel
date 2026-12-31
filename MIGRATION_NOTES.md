@@ -6,8 +6,9 @@
 - Histórico importado das 22 planilhas: 14.934 linhas lidas, 460 repetidas, 14.474 gravadas.
 - `server/proxy.gs`, `.clasp.json` e `config.local.js` saíram do repositório; estão no histórico do git
   (último commit com eles: `d157149`).
-- Falta trocar o snippet de Piazada e Pinhão & Aço (Cloudflare). A implantação antiga (`AKfycbwdSLK3…`)
-  snippet antigo. Depois disso, exportar as planilhas desses dois de novo e repetir a importação.
+- Falta trocar o snippet de Piazada e Pinhão & Aço (Cloudflare). A implantação antiga do Apps Script
+  (`AKfycbwdSLK3…`) continua no ar só por causa deles e das páginas antigas do Datageo e do Água Segura.
+  Depois da troca, exportar as planilhas desses dois de novo e repetir a importação.
 
 ## v3 (2026-09-05): cliente refatorado + backend `server/proxy.gs` publicado via clasp
 
