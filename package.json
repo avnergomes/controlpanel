@@ -18,7 +18,7 @@
     "fn:health": "curl -sS https://fialxjcsgywvvuxjxcly.supabase.co/functions/v1/observatory"
   },
   "devDependencies": {
-    "@playwright/test": "^1.55.0",
-    "vitest": "^3.2.4"
+    "@playwright/test": "^1.65.1",
+    "vitest": "^5.1.2"
   }
 }
