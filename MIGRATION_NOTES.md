@@ -3,11 +3,11 @@
 ## v4 (2026-12-30): Google Apps Script + planilhas → Supabase
 
 - Backend: Edge Function `observatory` + Postgres (ver README, "Backend"). Mesma senha do painel.
-- Histórico importado das 22 planilhas: 14.930 linhas lidas, 460 repetidas, 14.470 gravadas.
+- Histórico importado das 22 planilhas: 14.934 linhas lidas, 460 repetidas, 14.474 gravadas.
 - `server/proxy.gs`, `.clasp.json` e `config.local.js` saíram do repositório; estão no histórico do git
   (último commit com eles: `d157149`).
-- A implantação antiga do Apps Script (`AKfycbwdSLK3…`) continua no ar enquanto houver site com o
-  snippet antigo. Depois de trocar o último, exportar as planilhas de novo e repetir a importação.
+- Falta trocar o snippet de Piazada e Pinhão & Aço (Cloudflare). A implantação antiga (`AKfycbwdSLK3…`)
+  snippet antigo. Depois disso, exportar as planilhas desses dois de novo e repetir a importação.
 
 ## v3 (2026-09-05): cliente refatorado + backend `server/proxy.gs` publicado via clasp
 
