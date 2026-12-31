@@ -40,12 +40,12 @@ test.describe("site view", () => {
     await expect(page.locator("#view-overview")).toBeVisible();
   });
 
-  test("site missing from the proxy shows an explanatory empty state", async ({ page }) => {
+  test("site missing from the API shows an explanatory empty state", async ({ page }) => {
     await mockBackend(page);
     await login(page);
     await page.goto("/#/d3d");
     await expect(page.locator("#site-meta .pill--missing, #site-meta .pill")).toContainText(/não configurado/i);
-    await expect(page.locator("#site-empty .empty-state")).toContainText(/SITES do Apps Script/);
+    await expect(page.locator("#site-empty .empty-state")).toContainText(/observatory publicada/);
   });
 
   test("CSV export downloads the current site's period", async ({ page }) => {
@@ -84,8 +84,8 @@ test.describe("github view", () => {
     await expect(page.locator("#gh-repos tbody tr")).toHaveCount(1);
     await expect(page.locator("#gh-count")).toHaveText(/1 de/);
 
-    // Copy snippet button exists and the snippet has the proxy URL.
-    await expect(page.locator("#gh-snippet")).toContainText("script.google.com/macros");
+    // Copy snippet button exists and the snippet has the API URL.
+    await expect(page.locator("#gh-snippet")).toContainText("supabase.co/functions/v1/observatory");
     expect(errors, errors.join("\n")).toEqual([]);
   });
 

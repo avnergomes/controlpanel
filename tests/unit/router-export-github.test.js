@@ -3,7 +3,6 @@ import { parseRoute, routeHash } from "../../src/router.js";
 import { toCsv } from "../../src/export.js";
 import { untrackedPages, pagesUrl, summarize } from "../../src/views/github.js";
 import { SITES, GROUPS, GITHUB_ACCOUNTS, siteByRepo, sitesInGroup, OWN_HOSTS } from "../../src/sites.js";
-import { FIELD_SCHEMAS } from "../../src/schemas.js";
 import { formatRelative, formatDelta, formatMs, formatCompact } from "../../src/format.js";
 import { regionOf, geoBucket, zoneOffsetMinutes } from "../../src/geo.js";
 
@@ -31,14 +30,13 @@ describe("sites registry", () => {
     for (const site of SITES.filter((s) => s.repo)) expect(GITHUB_ACCOUNTS.map((a) => a.toLowerCase())).toContain(site.repo.split("/")[0].toLowerCase());
   });
 
-  it("has unique keys, codes and colors, and every kind has a schema", () => {
+  it("has unique keys, codes and colors", () => {
     const keys = new Set(SITES.map((s) => s.key));
     const codes = new Set(SITES.map((s) => s.code));
     const colors = new Set(SITES.map((s) => s.color.toLowerCase()));
     expect(keys.size).toBe(SITES.length);
     expect(codes.size).toBe(SITES.length);
     expect(colors.size).toBe(SITES.length);
-    for (const site of SITES) expect(FIELD_SCHEMAS[site.kind], site.kind).toBeDefined();
   });
 
   it("cross-references repos case-insensitively", () => {

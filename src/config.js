@@ -1,9 +1,6 @@
-// Runtime configuration. The proxy URL comes from config.local.js (window.LOCAL_CONFIG),
-// generated in CI from the TRACKING_URL secret and kept out of this module.
-const LOCAL = (typeof window !== "undefined" && window.LOCAL_CONFIG) || {};
-
+// Runtime configuration. The API URL is public: every tracked site carries it in its snippet.
 export const CONFIG = Object.freeze({
-  proxyUrl: LOCAL.proxyUrl || "",
+  apiUrl: "https://fialxjcsgywvvuxjxcly.supabase.co/functions/v1/observatory",
   // Polling: refresh while the tab is visible, pause when hidden, catch up on focus.
   pollMs: 120000,
   pollFirstMs: 45000,
@@ -17,7 +14,7 @@ export const CONFIG = Object.freeze({
   // Sites considered "silent" after this many days without a pageview.
   silentAfterDays: 14,
   // Localstorage keys (bump when the shape changes).
-  cacheKey: "controlpanel-cache-v7",
+  cacheKey: "controlpanel-cache-v8",
   githubCacheKey: "controlpanel-github-v3",
   sessionKey: "controlpanel-session-token",
   notifyKey: "controlpanel-notify",
@@ -28,7 +25,7 @@ export function isLocalhost() {
   return location.hostname === "localhost" || location.hostname === "127.0.0.1";
 }
 
-// Mock mode: only on localhost with ?mock=1, serves tests/fixtures instead of the proxy.
+// Mock mode: only on localhost with ?mock=1, serves tests/fixtures instead of the API.
 export function isMockMode() {
   if (!isLocalhost()) return false;
   try {

@@ -194,7 +194,7 @@ async function copySnippet() {
   if (!el) return;
   try {
     await navigator.clipboard.writeText(el.textContent);
-    showToast("Snippet copiado. Cole antes de </body> e adicione o site em src/sites.js e no SITES do Apps Script.", { tone: "ok" });
+    showToast("Snippet copiado. Cole antes de </body> e adicione o site em src/sites.js.", { tone: "ok" });
   } catch {
     showToast("Não foi possível copiar automaticamente; selecione o texto manualmente.", { tone: "warn" });
   }

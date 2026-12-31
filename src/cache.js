@@ -3,17 +3,16 @@
 //
 // Rows are cached in a compact columnar form (one header list + one array per row),
 // limited to the most recent rows that fit the quota. A partial cache is flagged so the
-// next refresh asks the proxy for the full history instead of a delta.
+// next refresh asks the API for the full history instead of a delta.
 import { CONFIG } from "./config.js";
 import { siteOf } from "./sites.js";
 
 const MAX_BYTES = 4_500_000; // stay under common 5 MB quotas
 const MAX_ROWS = 40_000;
 
-// Fields worth persisting (userAgent, screen size and paint timings are dropped: LGPD
-// minimization and they are not used by any view).
+// Fields worth persisting.
 const FIELDS = [
-  "siteKey", "ts", "url", "path", "referrer", "timezone", "timezoneOffset", "sessionId",
+  "siteKey", "ts", "url", "path", "referrer", "timezone", "timezoneOffset",
   "language", "deviceType", "connectionType", "loadTime", "pageTitle", "screenOrientation",
   "prefersColorScheme", "utmSource", "utmMedium", "utmCampaign", "utmTerm", "utmContent",
   "os", "browser", "returning",
@@ -59,11 +58,6 @@ export function unpackRows(fields, values) {
     row.ts = new Date(row.ts);
     if (Number.isNaN(row.ts.getTime())) continue;
     row.isMobile = row.deviceType === "Mobile";
-    row.screenWidth = null;
-    row.screenHeight = null;
-    row.firstContentfulPaint = null;
-    row.domInteractiveTime = null;
-    row.userAgent = undefined;
     out.push(row);
   }
   return out;
@@ -74,7 +68,7 @@ export function saveRows(rows, meta) {
   let keep = rows.length > MAX_ROWS ? rows.slice(rows.length - MAX_ROWS) : rows;
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const payload = {
-      v: 7,
+      v: 8,
       fetchedAt: meta.fetchedAt ? new Date(meta.fetchedAt).toISOString() : null,
       status: meta.status || {},
       serverMeta: meta.serverMeta || null,
@@ -91,7 +85,7 @@ export function saveRows(rows, meta) {
 
 export function loadRows(maxAgeMinutes = CONFIG.cacheMinutes) {
   const cached = read(CONFIG.cacheKey);
-  if (!cached || cached.v !== 7 || !Array.isArray(cached.values)) return null;
+  if (!cached || cached.v !== 8 || !Array.isArray(cached.values)) return null;
   const fetchedAt = cached.fetchedAt ? new Date(cached.fetchedAt) : null;
   const ageMinutes = fetchedAt ? (Date.now() - fetchedAt.getTime()) / 60000 : Infinity;
   // Rows of sites removed from the registry would survive delta merges and inflate totals.

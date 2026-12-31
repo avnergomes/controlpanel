@@ -1,0 +1,12 @@
+project_id = "controlpanel"
+
+[api]
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+major_version = 17
+
+# Pública de propósito: os sites enviam pageviews sem credencial e o painel usa token próprio.
+[functions.observatory]
+verify_jwt = false

@@ -80,7 +80,7 @@ export function healthHint(state) {
     stale: "Sem pageviews há mais de 7 dias: verifique o snippet",
     silent: "Sem pageviews há mais de 14 dias: tracking provavelmente quebrado",
     empty: "Nenhum registro recebido",
-    error: "O proxy falhou ao ler a planilha deste site",
-    missing: "Site não existe na lista SITES do Apps Script",
+    error: "O servidor falhou ao ler os dados deste site",
+    missing: "A função observatory publicada ainda não conhece este site",
   }[state] || "";
 }

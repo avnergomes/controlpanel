@@ -1,4 +1,4 @@
-// Shared Playwright helpers: intercept the Apps Script proxy and the GitHub API so the
+// Shared Playwright helpers: intercept the Supabase function and the GitHub API so the
 // suite never touches the network, and fail on console errors / CSP violations.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -17,23 +17,23 @@ function toApiRepo(repo) {
   };
 }
 
-export async function mockBackend(page, { proxy = {}, github = {} } = {}) {
+export async function mockBackend(page, { api = {}, github = {} } = {}) {
   const calls = { login: [], getData: [], github: [] };
-  await page.route("**/macros/s/**", async (route) => {
+  await page.route("**/functions/v1/observatory", async (route) => {
     const request = route.request();
     let body = {};
     try { body = JSON.parse(request.postData() || "{}"); } catch { body = {}; }
     if (body.action === "login") {
       calls.login.push(body);
       const ok = body.password === PASSWORD;
-      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(ok ? { success: true, token: "tok-123" } : { success: false, error: "invalid_password" }) });
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(ok ? { token: "tok-123" } : { error: "invalid_password" }) });
     }
     if (body.action === "getData") {
       calls.getData.push(body);
-      if (proxy.unauthorized) return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ error: "unauthorized" }) });
-      if (proxy.fail) return route.fulfill({ status: 500, contentType: "text/plain", body: "boom" });
+      if (api.unauthorized) return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ error: "unauthorized" }) });
+      if (api.fail) return route.fulfill({ status: 500, contentType: "text/plain", body: "boom" });
       if (body.token !== "tok-123") return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ error: "unauthorized" }) });
-      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(proxy.payload || PAYLOAD) });
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(api.payload || PAYLOAD) });
     }
     return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ status: "ok" }) });
   });

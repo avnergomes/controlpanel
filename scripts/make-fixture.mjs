@@ -36,9 +36,9 @@ const DAY = 86400000;
 // Per-site profile: daily volume and recency behaviour to exercise every health state.
 const PROFILES = {
   portfolio: { perDay: 15, lastDaysAgo: 0.01 },
-  cwbtopo: { perDay: 4, lastDaysAgo: 0.3, serverError: true }, // proxy error
+  cwbtopo: { perDay: 4, lastDaysAgo: 0.3, serverError: true }, // server error
   "dayane-psicologia": { perDay: 6, lastDaysAgo: 21 },         // silent
-  d3d: { perDay: 0, lastDaysAgo: null, missing: true },        // absent from proxy SITES
+  d3d: { perDay: 0, lastDaysAgo: null, missing: true },        // absent from the API response
   "serra-do-mar": { perDay: 6, lastDaysAgo: 9 },              // stale
 };
 
@@ -93,28 +93,26 @@ function makeRows(site, profile, random) {
   return rows.sort((a, b) => a.timestamp.localeCompare(b.timestamp));
 }
 
-function toColumnar(rows) {
-  const headers = Object.keys(rows[0] || { timestamp: "" });
-  return { headers, values: rows.map((r) => headers.map((h) => r[h])) };
-}
+const HEADERS = [
+  "timestamp", "page", "pathname", "referrer", "pageTitle", "timezone", "timezoneOffset", "language", "deviceType",
+  "screenOrientation", "connectionType", "loadTime", "utmSource", "utmMedium", "utmCampaign", "utmTerm", "utmContent",
+  "prefersColorScheme",
+];
 
 function buildPayload() {
   const random = rng(20260905);
   const sites = {};
-  SITES.forEach((site, index) => {
+  SITES.forEach((site) => {
     const profile = PROFILES[site.key] || { perDay: 5, lastDaysAgo: 0 };
     if (profile.missing) return;
     if (profile.serverError) {
-      sites[site.key] = { name: site.name, kind: site.kind, rows: [], status: "error", error: "Exception: Planilha não encontrada" };
+      sites[site.key] = { values: [], status: "error", error: "falha simulada" };
       return;
     }
     const rows = makeRows(site, profile, random);
-    // Alternate legacy (objects) and columnar formats to exercise both client paths.
-    sites[site.key] = index % 2 === 0
-      ? { name: site.name, kind: site.kind, rows, status: "ok" }
-      : { name: site.name, kind: site.kind, status: "ok", ...toColumnar(rows) };
+    sites[site.key] = { status: "ok", values: rows.map((row) => HEADERS.map((name) => row[name])) };
   });
-  return { fetchedAt: now.toISOString(), version: "3.0-mock", sites };
+  return { fetchedAt: now.toISOString(), delta: false, headers: HEADERS, sites };
 }
 
 function buildGithub() {
@@ -147,5 +145,5 @@ mkdirSync(outDir, { recursive: true });
 const payload = buildPayload();
 writeFileSync(resolve(outDir, "payload.json"), JSON.stringify(payload));
 writeFileSync(resolve(outDir, "github.json"), JSON.stringify(buildGithub()));
-const total = Object.values(payload.sites).reduce((sum, s) => sum + (s.rows ? s.rows.length : s.values.length), 0);
+const total = Object.values(payload.sites).reduce((sum, s) => sum + s.values.length, 0);
 console.log(`fixtures written to ${outDir}: ${Object.keys(payload.sites).length} sites, ${total} rows, now=${now.toISOString()}`);

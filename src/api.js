@@ -1,6 +1,5 @@
-// Network layer: Apps Script proxy (auth + telemetry) and GitHub public API.
-// Speaks both proxy formats: v2 (rows as objects, full payload) and v3
-// (columnar {headers, values}, optional delta via `since`).
+// Network layer: Supabase Edge Function `observatory` (auth + telemetry, columnar payload,
+// optional delta via `since`) and GitHub public API.
 import { CONFIG, isMockMode } from "./config.js";
 import { SITES, GITHUB_ACCOUNTS } from "./sites.js";
 import { columnarToObjects, dedupeRows, normalizeSiteRows, sortByTime } from "./normalize.js";
@@ -13,30 +12,28 @@ export class ApiError extends Error {
   }
 }
 
-// text/plain avoids a CORS preflight, which Apps Script cannot answer.
+// text/plain keeps this a simple request: no CORS preflight.
 async function postJson(body, { timeoutMs = 45000 } = {}) {
-  if (!CONFIG.proxyUrl) throw new ApiError("Proxy não configurado (config.local.js)", "config");
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(CONFIG.proxyUrl, {
+    const response = await fetch(CONFIG.apiUrl, {
       method: "POST",
       headers: { "Content-Type": "text/plain" },
       body: JSON.stringify(body),
-      redirect: "follow",
       signal: controller.signal,
     });
-    if (!response.ok) throw new ApiError(`Proxy respondeu ${response.status}`, "http");
+    if (!response.ok) throw new ApiError(`Servidor respondeu ${response.status}`, "http");
     const text = await response.text();
     try {
       return JSON.parse(text);
     } catch {
-      throw new ApiError("Resposta inválida do proxy", "parse");
+      throw new ApiError("Resposta inválida do servidor", "parse");
     }
   } catch (err) {
-    if (err.name === "AbortError") throw new ApiError("Tempo esgotado ao consultar o proxy", "timeout");
+    if (err.name === "AbortError") throw new ApiError("Tempo esgotado ao consultar o servidor", "timeout");
     if (err instanceof ApiError) throw err;
-    throw new ApiError("Falha de rede ao consultar o proxy", "network");
+    throw new ApiError("Falha de rede ao consultar o servidor", "network");
   } finally {
     clearTimeout(timer);
   }
@@ -45,7 +42,8 @@ async function postJson(body, { timeoutMs = 45000 } = {}) {
 export async function login(password) {
   if (isMockMode()) return { token: "mock-token" };
   const result = await postJson({ action: "login", password });
-  if (result && result.success && result.token) return { token: result.token };
+  if (result?.token) return { token: result.token };
+  if (result?.error === "locked") throw new ApiError("Muitas tentativas. Aguarde 10 minutos.", "locked");
   throw new ApiError("Credencial inválida", "unauthorized");
 }
 
@@ -55,12 +53,12 @@ async function fetchMockPayload() {
   return response.json();
 }
 
-// Returns { rows, status, serverMeta }. `since` (Date) asks a v3 proxy for a delta.
+// Returns { rows, status, serverMeta }. `since` (Date) asks for a delta.
 export async function fetchTelemetry(token, { since = null } = {}) {
   if (!token && !isMockMode()) throw new ApiError("Sessão ausente", "unauthorized");
   const payload = isMockMode()
     ? await fetchMockPayload()
-    : await postJson({ action: "getData", token, since: since ? since.toISOString() : undefined, format: "columnar" });
+    : await postJson({ action: "getData", token, since: since ? since.toISOString() : undefined });
 
   if (payload.error === "unauthorized") throw new ApiError("Sessão expirada", "unauthorized");
   if (payload.error) throw new ApiError(String(payload.error), "server");
@@ -81,7 +79,7 @@ export async function fetchTelemetry(token, { since = null } = {}) {
       continue;
     }
     status[site.key] = "ok";
-    const objects = Array.isArray(entry.values) ? columnarToObjects(entry.headers, entry.values) : entry.rows || [];
+    const objects = columnarToObjects(payload.headers, entry.values);
     const normalized = normalizeSiteRows(site, objects);
     quality[site.key] = { received: objects.length, parsed: normalized.length, dropped: objects.length - normalized.length };
     rows.push(...normalized);
@@ -93,8 +91,6 @@ export async function fetchTelemetry(token, { since = null } = {}) {
     quality,
     status,
     serverMeta: {
-      format: Array.isArray(Object.values(payload.sites)[0]?.values) ? "columnar" : "legacy",
-      version: payload.version || null,
       fetchedAt: payload.fetchedAt || null,
       delta: payload.delta === true,
     },

@@ -77,8 +77,8 @@ function updateTitle(route) {
 
 // ── data refresh ──────────────────────────────────────────────────────────
 
-// Full (non-delta) responses replace everything, except that sites the proxy failed to
-// read keep the rows we already had: a transient sheet error must not erase history.
+// Full (non-delta) responses replace everything, except that sites that failed to
+// load keep the rows we already had: a transient error must not erase history.
 function mergeFull(previousBySite, fresh, status) {
   const kept = [];
   for (const site of SITES) {
@@ -120,9 +120,9 @@ async function refresh({ force = false, silent = false } = {}) {
     } else {
       store.lastFetched = fetchedAt;
     }
-    setSyncStatus("ok", { lastFetched: fetchedAt, message: `Formato ${result.serverMeta.format}${result.serverMeta.delta ? " (delta)" : ""} · v${result.serverMeta.version || "2"}` });
+    setSyncStatus("ok", { lastFetched: fetchedAt, message: result.serverMeta.delta ? "Supabase (delta)" : "Supabase (completo)" });
     const errors = SITES.filter((site) => result.status[site.key] === "error");
-    if (errors.length && (force || changed)) showToast(`Proxy falhou em ${errors.length} site(s): ${errors.map((s) => s.short).join(", ")}`, { tone: "warn" });
+    if (errors.length && (force || changed)) showToast(`Leitura falhou em ${errors.length} site(s): ${errors.map((s) => s.short).join(", ")}`, { tone: "warn" });
     if (changed && previousMax && readFlag(CONFIG.notifyKey)) notifyNew(rows, previousMax);
     if (pollTimer) startPolling(CONFIG.pollMs);
   } catch (err) {

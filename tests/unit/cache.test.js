@@ -3,7 +3,7 @@ import { packRows, unpackRows, loadRows, saveRows } from "../../src/cache.js";
 import { referrerHosts, languageOf } from "../../src/analytics.js";
 
 const FIELDS = [
-  "siteKey", "ts", "url", "path", "referrer", "timezone", "timezoneOffset", "sessionId",
+  "siteKey", "ts", "url", "path", "referrer", "timezone", "timezoneOffset",
   "language", "deviceType", "connectionType", "loadTime", "pageTitle", "screenOrientation",
   "prefersColorScheme", "utmSource", "utmMedium", "utmCampaign", "utmTerm", "utmContent",
   "os", "browser", "returning",
@@ -13,7 +13,7 @@ describe("cache pack/unpack", () => {
   it("round-trips the fields the UI needs and drops the rest", () => {
     const row = {
       siteKey: "d3d", ts: new Date("2026-09-01T10:00:00Z"), url: "https://d3dinovacao.github.io/x", path: "/x", referrer: "direct",
-      timezone: "America/Sao_Paulo", timezoneOffset: 180, sessionId: "", language: "pt-BR", deviceType: "Mobile", connectionType: "",
+      timezone: "America/Sao_Paulo", timezoneOffset: 180, language: "pt-BR", deviceType: "Mobile", connectionType: "",
       loadTime: 900, pageTitle: "X", screenOrientation: "portrait", prefersColorScheme: "dark", utmSource: "", utmMedium: "", utmCampaign: "",
       utmTerm: "", utmContent: "", os: "Android", browser: "Chrome", returning: undefined, userAgent: "secret UA", screenWidth: 400,
     };
@@ -27,7 +27,6 @@ describe("cache pack/unpack", () => {
     expect(back.connectionType).toBe("");
     expect(back.isMobile).toBe(true);
     expect(back.userAgent).toBeUndefined();
-    expect(back.screenWidth).toBeNull();
   });
 
   it("skips rows whose timestamp is corrupted", () => {

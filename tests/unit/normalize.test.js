@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
-  normalizeRow, normalizeSiteRows, columnarToObjects, dedupeRows, parseBool, toNumber,
-  normalizeDeviceType, parseUserAgent, normalizeReferrer, referrerGroup, getValue, sortByTime,
+  normalizeRow, normalizeSiteRows, columnarToObjects, dedupeRows, toNumber,
+  normalizeDeviceType, normalizeReferrer, referrerGroup, sortByTime,
 } from "../../src/normalize.js";
 import { siteOf } from "../../src/sites.js";
 
@@ -28,8 +28,8 @@ const lgpdRow = {
 };
 
 describe("normalizeRow", () => {
-  it("maps the unified LGPD schema", () => {
-    const row = normalizeRow(lgpdRow, "serra-do-mar", "lgpd");
+  it("maps the API columns", () => {
+    const row = normalizeRow(lgpdRow, "serra-do-mar");
     expect(row.siteKey).toBe("serra-do-mar");
     expect(row.ts.toISOString()).toBe("2026-09-04T13:05:00.000Z");
     expect(row.path).toBe("/serra-do-mar-webgis/mapa");
@@ -42,54 +42,32 @@ describe("normalizeRow", () => {
     expect(row.returning).toBeUndefined();
   });
 
-  it("is case-insensitive on column names and falls back to url path", () => {
-    const row = normalizeRow({ Timestamp: "2026-01-01T00:00:00Z", URL: "https://x.io/a/b", Language: "en" }, "portfolio", "portfolio");
+  it("falls back to the url path and keeps imported-only fields", () => {
+    const row = normalizeRow({ timestamp: "2026-01-01T00:00:00Z", page: "https://x.io/a/b", os: "iOS", returning: false }, "portfolio");
     expect(row.path).toBe("/a/b");
-    expect(row.language).toBe("en");
-  });
-
-  it("finds a timestamp by pattern or by ISO value when the header is unknown", () => {
-    const byPattern = normalizeRow({ "Data de acesso": "2026-02-02T10:00:00Z", page: "/" }, "portfolio", "portfolio");
-    expect(byPattern.ts.toISOString()).toBe("2026-02-02T10:00:00.000Z");
-    const byValue = normalizeRow({ weird: "2026-03-03T10:00:00Z", page: "/" }, "portfolio", "portfolio");
-    expect(byValue.ts.toISOString()).toBe("2026-03-03T10:00:00.000Z");
+    expect(row.os).toBe("iOS");
+    expect(row.returning).toBe(false);
   });
 
   it("drops rows without a parsable timestamp", () => {
-    expect(normalizeRow({ page: "/" }, "d3d", "lgpd")).toBeNull();
-    expect(normalizeRow({ timestamp: "not a date" }, "d3d", "lgpd")).toBeNull();
-    expect(normalizeRow(null, "d3d", "lgpd")).toBeNull();
-  });
-
-  it("derives os/browser/device from the user agent for legacy schemas", () => {
-    const ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
-    const row = normalizeRow({ timestamp: "2026-01-01T00:00:00Z", "User Agent": ua }, "portfolio", "portfolio");
-    expect(row.os).toBe("iOS");
-    expect(row.browser).toBe("Safari");
-    expect(row.deviceType).toBe("Mobile");
+    expect(normalizeRow({ page: "/" }, "d3d")).toBeNull();
+    expect(normalizeRow({ timestamp: "not a date" }, "d3d")).toBeNull();
+    expect(normalizeRow(null, "d3d")).toBeNull();
   });
 
   it("does not mutate the input row", () => {
     const input = { ...lgpdRow };
-    normalizeRow(input, "serra-do-mar", "lgpd");
+    normalizeRow(input, "serra-do-mar");
     expect(input).toEqual(lgpdRow);
   });
 });
 
 describe("helpers", () => {
-  it("parseBool / toNumber / normalizeDeviceType", () => {
-    expect(parseBool("sim")).toBe(true);
-    expect(parseBool("0")).toBe(false);
-    expect(parseBool("")).toBeUndefined();
+  it("toNumber / normalizeDeviceType", () => {
     expect(toNumber("-5")).toBeNull();
     expect(toNumber("12.5")).toBe(12.5);
     expect(normalizeDeviceType("iPad")).toBe("Tablet");
     expect(normalizeDeviceType("")).toBe("Unknown");
-  });
-
-  it("parseUserAgent detects Edge before Chrome", () => {
-    expect(parseUserAgent("Mozilla/5.0 Windows Chrome/120 Safari/537 Edg/120").browser).toBe("Edge");
-    expect(parseUserAgent("Mozilla/5.0 Windows Chrome/120 Safari/537").browser).toBe("Chrome");
   });
 
   it("normalizeReferrer strips www and handles direct", () => {
@@ -108,11 +86,6 @@ describe("helpers", () => {
     expect(referrerGroup("https://someone.github.io/x")).toBe("GitHub");
     expect(referrerGroup("https://example.org/")).toBe("Outros");
   });
-
-  it("getValue supports a fallback pattern", () => {
-    expect(getValue({ "Fuso": "America/Manaus" }, [], /fuso/i)).toBe("America/Manaus");
-    expect(getValue({ a: 1 }, ["b"])).toBeNull();
-  });
 });
 
 describe("columnar + dedupe", () => {
@@ -122,7 +95,7 @@ describe("columnar + dedupe", () => {
     expect(columnarToObjects(null, null)).toEqual([]);
   });
 
-  it("dedupeRows removes identical (site, ts, session, path) tuples and keeps order", () => {
+  it("dedupeRows removes identical (site, ts, path) tuples and keeps order", () => {
     const site = siteOf("d3d");
     const rows = normalizeSiteRows(site, [
       { timestamp: "2026-01-01T00:00:00Z", pathname: "/" },

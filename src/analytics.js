@@ -289,7 +289,7 @@ export function heatmap(rows, offsetMinutes = 0) {
 
 export const HEALTH_ORDER = ["error", "silent", "stale", "quiet", "active", "live", "empty"];
 
-// Tracking health for one site. `serverStatus` is the proxy's per-site status.
+// Tracking health for one site. `serverStatus` is the API's per-site status.
 export function siteHealth(rows, serverStatus, now = new Date(), options = {}) {
   const silentAfterDays = options.silentAfterDays ?? 14;
   const offsetMinutes = options.offsetMinutes ?? 0;

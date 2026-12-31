@@ -1,9 +1,5 @@
-// Raw spreadsheet rows → normalized pageview records. Pure functions, no DOM.
-import { FIELD_SCHEMAS, RETURNING_FIELDS, RETURNING_PATTERN } from "./schemas.js";
+// API rows → normalized pageview records. Pure functions, no DOM.
 import { OWN_HOSTS } from "./sites.js";
-
-const TIMESTAMP_PATTERN = /^(timestamp|time|date|data|hora|created|criado)/i;
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}T/;
 
 export function parseDate(value) {
   if (!value) return null;
@@ -13,13 +9,6 @@ export function parseDate(value) {
     return Number.isNaN(d.getTime()) ? null : d;
   }
   return null;
-}
-
-export function parseBool(value) {
-  if (value === null || value === undefined || value === "") return undefined;
-  if (typeof value === "boolean") return value;
-  const s = String(value).trim().toLowerCase();
-  return s === "true" || s === "yes" || s === "sim" || s === "1";
 }
 
 export function toNumber(value) {
@@ -37,27 +26,6 @@ export function normalizeDeviceType(value) {
   return "Unknown";
 }
 
-export function parseUserAgent(ua) {
-  const v = String(ua || "").toLowerCase();
-  let os = "";
-  let browser = "";
-  let deviceType = "Desktop";
-  if (v.includes("android")) os = "Android";
-  else if (v.includes("iphone") || v.includes("ipad")) os = "iOS";
-  else if (v.includes("mac os")) os = "macOS";
-  else if (v.includes("windows")) os = "Windows";
-  else if (v.includes("linux")) os = "Linux";
-
-  if (v.includes("edg/")) browser = "Edge";
-  else if (v.includes("chrome") && !v.includes("chromium")) browser = "Chrome";
-  else if (v.includes("safari") && !v.includes("chrome")) browser = "Safari";
-  else if (v.includes("firefox")) browser = "Firefox";
-
-  if (v.includes("ipad") || v.includes("tablet")) deviceType = "Tablet";
-  else if (v.includes("mobi") || v.includes("android") || v.includes("iphone")) deviceType = "Mobile";
-  return { os, browser, deviceType };
-}
-
 export function extractPath(url) {
   if (!url) return "";
   try {
@@ -67,101 +35,38 @@ export function extractPath(url) {
   }
 }
 
-// Build a lowercase lookup once per row; every getValue call reuses it.
-function lowerLookup(row) {
-  const out = {};
-  for (const key of Object.keys(row)) out[key.toLowerCase()] = row[key];
-  return out;
-}
+const text = (value) => String(value ?? "");
 
-function pick(lookup, names) {
-  if (!names || names.length === 0) return null;
-  for (const name of names) {
-    const v = lookup[name.toLowerCase()];
-    if (v !== undefined && v !== null && v !== "") return v;
-  }
-  return null;
-}
-
-function pickByPattern(row, pattern) {
-  for (const key of Object.keys(row)) {
-    if (pattern.test(key)) {
-      const v = row[key];
-      if (v !== undefined && v !== null && v !== "") return v;
-    }
-  }
-  return null;
-}
-
-// Public alias kept for tests/back-compat: case-insensitive name lookup with pattern fallback.
-export function getValue(row, names, fallbackPattern = null) {
-  const value = pick(lowerLookup(row), names);
-  if (value !== null) return value;
-  return fallbackPattern ? pickByPattern(row, fallbackPattern) : null;
-}
-
-function findTimestamp(row, lookup, schema) {
-  let ts = parseDate(pick(lookup, schema.timestamp));
-  if (!ts) ts = parseDate(pickByPattern(row, TIMESTAMP_PATTERN));
-  if (!ts) {
-    for (const key of Object.keys(row)) {
-      const v = row[key];
-      if (typeof v === "string" && ISO_DATE.test(v)) {
-        ts = parseDate(v);
-        if (ts) break;
-      }
-    }
-  }
-  return ts;
-}
-
-export function normalizeRow(row, siteKey, kind, schema = FIELD_SCHEMAS[kind]) {
-  if (!row || typeof row !== "object" || !schema) return null;
-  const lookup = lowerLookup(row);
-  const ts = findTimestamp(row, lookup, schema);
+export function normalizeRow(row, siteKey) {
+  const ts = parseDate(row?.timestamp);
   if (!ts) return null;
-
-  const url = String(pick(lookup, schema.url) || "");
-  const userAgent = String(pick(lookup, schema.userAgent) || "");
-  const derived = userAgent ? parseUserAgent(userAgent) : { os: "", browser: "", deviceType: "" };
-
-  const timezone = pick(lookup, schema.timezone) || "";
-
-  const deviceType = normalizeDeviceType(pick(lookup, schema.deviceType) || derived.deviceType);
-  const isMobileRaw = schema.isMobile?.length ? parseBool(pick(lookup, schema.isMobile)) : undefined;
-
-  const returning = parseBool(pick(lookup, RETURNING_FIELDS) ?? pickByPattern(row, RETURNING_PATTERN));
-
+  const url = text(row.page);
+  const deviceType = normalizeDeviceType(row.deviceType);
   return {
     siteKey,
     ts,
     url,
-    path: String(pick(lookup, schema.path) || extractPath(url) || ""),
-    referrer: String(pick(lookup, schema.referrer) || ""),
-    timezone: String(timezone),
-    timezoneOffset: toNumberSigned(pick(lookup, schema.timezoneOffset)),
-    sessionId: String(pick(lookup, schema.sessionId) || ""),
-    userAgent: userAgent || undefined,
-    os: String(pick(lookup, schema.os) || derived.os || ""),
-    browser: String(pick(lookup, schema.browser) || derived.browser || ""),
+    path: text(row.pathname) || extractPath(url),
+    referrer: text(row.referrer),
+    timezone: text(row.timezone),
+    timezoneOffset: toNumberSigned(row.timezoneOffset),
+    os: text(row.os),
+    browser: text(row.browser),
     deviceType,
-    isMobile: isMobileRaw === undefined ? deviceType === "Mobile" : isMobileRaw,
-    language: String(pick(lookup, schema.language) || ""),
-    connectionType: String(pick(lookup, schema.connectionType) || ""),
-    screenWidth: toNumber(pick(lookup, schema.screenWidth)),
-    screenHeight: toNumber(pick(lookup, schema.screenHeight)),
-    loadTime: toNumber(pick(lookup, schema.loadTime)),
-    firstContentfulPaint: toNumber(pick(lookup, schema.firstContentfulPaint)),
-    domInteractiveTime: toNumber(pick(lookup, schema.domInteractiveTime)),
-    utmSource: String(pick(lookup, schema.utmSource) || ""),
-    utmMedium: String(pick(lookup, schema.utmMedium) || ""),
-    utmCampaign: String(pick(lookup, schema.utmCampaign) || ""),
-    utmTerm: String(pick(lookup, schema.utmTerm) || ""),
-    utmContent: String(pick(lookup, schema.utmContent) || ""),
-    pageTitle: String(pick(lookup, schema.pageTitle) || ""),
-    screenOrientation: String(pick(lookup, schema.screenOrientation) || ""),
-    prefersColorScheme: String(pick(lookup, schema.prefersColorScheme) || ""),
-    returning,
+    isMobile: deviceType === "Mobile",
+    language: text(row.language),
+    connectionType: text(row.connectionType),
+    loadTime: toNumber(row.loadTime),
+    utmSource: text(row.utmSource),
+    utmMedium: text(row.utmMedium),
+    utmCampaign: text(row.utmCampaign),
+    utmTerm: text(row.utmTerm),
+    utmContent: text(row.utmContent),
+    pageTitle: text(row.pageTitle),
+    screenOrientation: text(row.screenOrientation),
+    prefersColorScheme: text(row.prefersColorScheme),
+    // Only imported history has it; the current snippet does not identify visitors.
+    returning: typeof row.returning === "boolean" ? row.returning : undefined,
   };
 }
 
@@ -174,14 +79,7 @@ function toNumberSigned(value) {
 
 export function normalizeSiteRows(site, rows) {
   if (!site || !Array.isArray(rows)) return [];
-  const schema = FIELD_SCHEMAS[site.kind];
-  if (!schema) return [];
-  const out = [];
-  for (const row of rows) {
-    const record = normalizeRow(row, site.key, site.kind, schema);
-    if (record) out.push(record);
-  }
-  return out;
+  return rows.map((row) => normalizeRow(row, site.key)).filter(Boolean);
 }
 
 // Columnar payload ({headers, values}) → array of objects, without touching the input.
@@ -197,7 +95,7 @@ export function columnarToObjects(headers, values) {
 }
 
 export function dedupeKey(row) {
-  return `${row.siteKey}|${row.ts.toISOString()}|${row.sessionId || ""}|${row.path || row.url || ""}`;
+  return `${row.siteKey}|${row.ts.toISOString()}|${row.path || row.url || ""}`;
 }
 
 export function dedupeRows(rows) {

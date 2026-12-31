@@ -36,7 +36,7 @@ test.describe("login and overview", () => {
     await expect(today.locator(".kpi-label")).toHaveText("Hoje");
     await expect(today.locator(".kpi-value")).not.toHaveText("");
 
-    // Health: fixture has one proxy error (cwbtopo), one missing (d3d), one stale, one silent.
+    // Health: fixture has one server error (cwbtopo), one missing (d3d), one stale, one silent.
     const alerts = page.locator("#ov-alerts .alert");
     await expect(alerts).toHaveCount(4);
     await expect(page.locator("#ov-alerts .alert--error .alert-site")).toHaveText("CWB Topografia");
@@ -85,7 +85,7 @@ test.describe("login and overview", () => {
   });
 
   test("expired session returns to the login gate with a message", async ({ page }) => {
-    await mockBackend(page, { proxy: { unauthorized: true } });
+    await mockBackend(page, { api: { unauthorized: true } });
     await page.goto("/");
     await page.evaluate(() => sessionStorage.setItem("controlpanel-session-token", "stale-token"));
     await page.reload();
@@ -93,8 +93,8 @@ test.describe("login and overview", () => {
     await expect(page.locator("#login-error")).toHaveText(/expirada/i);
   });
 
-  test("proxy failure shows a toast and keeps the UI usable", async ({ page }) => {
-    await mockBackend(page, { proxy: { fail: true } });
+  test("server failure shows a toast and keeps the UI usable", async ({ page }) => {
+    await mockBackend(page, { api: { fail: true } });
     await page.goto("/");
     await page.fill("#login-password", PASSWORD);
     await page.click("#login-form button[type=submit]");

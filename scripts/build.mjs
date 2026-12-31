@@ -29,7 +29,6 @@ const FILES = [
   "styles.css",
   "favicon.svg",
   "og-image.png",
-  "config.local.js",
   "assets/world-paths.json",
   "vendor/chart.umd.min.js",
   "vendor/chart.LICENSE.md",
@@ -61,7 +60,7 @@ writeFileSync(join(out, ".nojekyll"), "");
 
 // Version stamping: index.html references and relative imports inside src/.
 const stamp = (text) => text
-  .replace(/(href|src)="((?:src|vendor|i18n|assets)\/[^"?]+|styles\.css|config\.local\.js)"/g, `$1="$2?v=${version}"`);
+  .replace(/(href|src)="((?:src|vendor|i18n|assets)\/[^"?]+|styles\.css)"/g, `$1="$2?v=${version}"`);
 const indexPath = join(out, "index.html");
 writeFileSync(indexPath, stamp(readFileSync(indexPath, "utf8")));
 stampImports(join(out, "src"));
@@ -81,12 +80,8 @@ function stampImports(dir) {
 }
 
 if (missing.length) {
-  const fatal = missing.filter((f) => f !== "config.local.js");
-  if (fatal.length) {
-    console.error(`build: missing required files: ${fatal.join(", ")}`);
-    process.exit(1);
-  }
-  console.warn("build: config.local.js not found (CI generates it from the TRACKING_URL secret)");
+  console.error(`build: missing required files: ${missing.join(", ")}`);
+  process.exit(1);
 }
 
 function sizeOf(dir) {

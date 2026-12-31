@@ -1,6 +1,6 @@
 {
   "name": "controlpanel",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
   "description": "Observatory: painel de telemetria (pageviews anonimos, LGPD) de sites pessoais, de clientes e de jogos.",
@@ -11,11 +11,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:integration": "node tests/integration/observatory.mjs",
     "check": "npm run test && npm run test:e2e",
-    "gas:pull": "clasp pull",
-    "gas:push": "clasp push -f",
-    "gas:deploy": "clasp deploy -i AKfycbwdSLK3K9_D39sc0UfzYZIM1QEMLxMUudSneAELoqcJjM5ExTSq7ZmMilNzYDx5QK5iMA -d v3",
-    "gas:health": "curl -sL \"https://script.google.com/macros/s/AKfycbwdSLK3K9_D39sc0UfzYZIM1QEMLxMUudSneAELoqcJjM5ExTSq7ZmMilNzYDx5QK5iMA/exec?action=health\""
+    "db:push": "npx -y supabase@2 db push --linked",
+    "fn:deploy": "npx -y supabase@2 functions deploy observatory --use-api",
+    "fn:health": "curl -sS https://fialxjcsgywvvuxjxcly.supabase.co/functions/v1/observatory"
   },
   "devDependencies": {
     "@playwright/test": "^1.55.0",

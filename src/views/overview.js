@@ -76,7 +76,7 @@ function renderAlerts(healthBySite, now) {
     .filter(([, health]) => ["error", "missing", "silent", "stale"].includes(health.state))
     .sort((a, b) => severity(a[1].state) - severity(b[1].state));
   if (problems.length === 0) {
-    replace(target, h("p", { class: "ok-line", text: "Todos os sites enviaram pageviews nos últimos 7 dias e o proxy leu todas as planilhas." }));
+    replace(target, h("p", { class: "ok-line", text: "Todos os sites enviaram pageviews nos últimos 7 dias e todos foram lidos do banco." }));
     return;
   }
   const list = h("ul", { class: "alert-list", attrs: { role: "list" } });

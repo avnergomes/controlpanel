@@ -52,13 +52,16 @@ CLAUDE.md
 .omc/
 
 # Repo-specific
-server/secrets.gs
+supabase/.temp/
+supabase/.branches/
+# Backend antigo (Apps Script): fora do repositório, só cópia local até a desativação.
+server/
+.clasp.json
 .clasprc.json
+config.local.js
+config.local.js.example
+google-apps-script*
+GAS-URLs.gs
 sheets.txt
 *.tmp
 *.temp
-# Old Apps Script files carried secrets; the v3 server keeps them in Script Properties
-# and is versioned at server/proxy.gs.
-google-apps-script*.gs
-google-apps-script*.js
-GAS-URLs.gs

@@ -71,12 +71,6 @@ jobs:
         with:
           node-version: 22
 
-      - name: Generate config.local.js
-        env:
-          TRACKING_URL: ${{ secrets.TRACKING_URL }}
-        run: |
-          echo "window.LOCAL_CONFIG = { proxyUrl: \"${TRACKING_URL}\" };" > config.local.js
-
       - name: Build dist/
         run: node scripts/build.mjs
 

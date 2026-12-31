@@ -41,7 +41,7 @@ export function renderSite({ store, siteKey, now, offsetMinutes, healthBySite })
   if (rows.length === 0) {
     byId("site-body")?.classList.add("is-empty");
     replace(byId("site-empty"), emptyState(health && health.state === "missing"
-      ? "Este site ainda não está na lista SITES do Apps Script: nada foi coletado."
+      ? "A função observatory publicada ainda não conhece este site: nada foi coletado."
       : "Nenhum pageview recebido para este site."));
     return;
   }
@@ -79,8 +79,8 @@ function renderHeader(site, health, now, quality) {
     ...(site.repo ? [h("a", { class: "site-repo mono", text: site.repo, attrs: { href: `https://github.com/${site.repo}`, target: "_blank", rel: "noopener" } })] : []),
     group ? h("span", { class: "site-group", text: group.label }) : null,
     health && health.lastTs ? h("span", { class: "site-last", text: `último pageview ${formatRelative(health.lastTs, now)} atrás` }) : null,
-    quality && quality.dropped > 0 ? h("span", { class: "site-quality", text: `${quality.dropped} linha(s) da planilha sem data válida ignoradas`, attrs: { title: "Qualidade: linhas recebidas do proxy que não puderam ser interpretadas" } }) : null,
-    quality && quality.error ? h("span", { class: "site-quality", text: `proxy: ${quality.error}` }) : null,
+    quality && quality.dropped > 0 ? h("span", { class: "site-quality", text: `${quality.dropped} linha(s) sem data válida ignoradas`, attrs: { title: "Qualidade: linhas recebidas do servidor que não puderam ser interpretadas" } }) : null,
+    quality && quality.error ? h("span", { class: "site-quality", text: `servidor: ${quality.error}` }) : null,
   );
 }
 

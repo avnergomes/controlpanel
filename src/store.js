@@ -9,7 +9,7 @@ export const store = {
   bySite: indexBySite([]),
   status: {},
   quality: {},
-  serverMeta: { format: "legacy", version: null, fetchedAt: null, delta: false },
+  serverMeta: { fetchedAt: null, delta: false },
   lastFetched: null,
   lastError: null,
   isLoading: false,
